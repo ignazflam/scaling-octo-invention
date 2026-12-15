@@ -623,17 +623,24 @@ corrpitch.0008 = {
 		}
 		add_stress = 10
 		add_prestige = 15
-		# TODO: VERIFY — CBO underwear accessory application
-		# TODO: VERIFY — caf_arousal_level trigger name
+		hidden_effect = {
+			# Reuse Arousal revealing clothes effect (sets wearing_revealing_clothes_2 flag)
+			corruption_apply_clothing = yes
+			# Apply underwear (similar to arousal revealing clothes but different sliders)
+			corruption_apply_underwear = yes
+		}
 	}
 
-	# Deviant's mask trait instead
+	# Deviant's mask trait instead (just the trait — no complex payoff)
 	option = {
 		name = corrpitch.0008.b
 		ai_chance = { base = 0.4 }
 		add_trait = deviants_mask
 		add_character_modifier = {
 			modifier = corruption_clothing
+		}
+		hidden_effect = {
+			corruption_apply_clothing = yes
 		}
 	}
 }

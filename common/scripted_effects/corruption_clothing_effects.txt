@@ -1,0 +1,57 @@
+﻿# Corruption mod scripted effects for clothing/underwear application
+
+# Wear revealing clothes (Arousal-compatible):
+# Sets the character_flag that CBO/Arousal use to trigger revealing clothing portraits.
+# Reuses the exact same flag name as the Arousal Framework's "wear revealing clothes" effect
+# so portrait modifiers from CBO/Arousal pick it up automatically.
+corruption_wear_revealing_clothes = {
+	add_character_flag = {
+		flag = wearing_revealing_clothes_2
+		days = 180
+	}
+}
+
+# Wear underwear (CBO-compatible):
+# Similar to corruption_wear_revealing_clothes but selects a different clothing_type gene
+# and requires clothing to be removed first (CBO underwear genes expect bare torso).
+corruption_wear_underwear = {
+	add_character_flag = {
+		flag = character_was_in_clothes
+		days = 1
+	}
+	add_character_flag = {
+		flag = wearing_no_underwear
+		days = 180
+	}
+	add_character_flag = {
+		flag = wearing_revealing_clothes_2
+		days = 180
+	}
+}
+
+# Apply clothing (reuse Arousal revealing clothes effect):
+corruption_apply_clothing = {
+	add_character_flag = {
+		flag = wearing_revealing_clothes_2
+		days = 180
+	}
+}
+
+# Apply underwear (similar to arousal revealing clothes but different sliders):
+# Removes existing clothing then applies underwear-specific genes.
+corruption_apply_underwear = {
+	# Remove clothing first
+	add_character_flag = {
+		flag = character_was_in_clothes
+		days = 1
+	}
+	# Apply underwear-specific revealing state
+	add_character_flag = {
+		flag = wearing_revealing_clothes_2
+		days = 180
+	}
+	add_character_flag = {
+		flag = wearing_no_underwear
+		days = 180
+	}
+}
