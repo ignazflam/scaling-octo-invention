@@ -156,11 +156,29 @@ Select the victim, then use:
 - [ ] The victim wears CBO revealing clothes
 - [ ] The victim has Court Whore or Deviant's Mask traits
 
-### Decay (Yearly)
+### Decay (Yearly + Monthly)
 
-- [ ] `corruption_decay_yearly` on_action fires every year
-- [ ] If `corruption_idle >= 3`, the stage decreases by 1
+- [ ] `corruption_decay_yearly` on_action fires every year (corrpitch.0009, idle N=2)
+- [ ] `corruption_decay_monthly` on_action fires every month (corrpitch.0012, idle N=1)
+- [ ] If `corruption_idle >= 2` (yearly) or `>= 1` (monthly), the stage decreases by 1
 - [ ] `corruption_idle` is reset to `0` after a corruption event
+
+### Arousal Gating (Stage 3)
+
+- [ ] 0007.a (vaginal consensual) only fires when `caf_arousal_level` is unset or >= 2
+- [ ] 0007.b (vaginal dubcon) only fires when `caf_arousal_level` is unset or >= 2
+- [ ] 0007.c (anal) has no arousal gate (uses `carn_content_anal_enabled` game rule)
+
+### Aftermath Payoff (0008)
+
+- [ ] 0008.a applies `court_whore` trait + `corruption_clothing` modifier + stress 10 + prestige 15
+- [ ] 0008.b applies `deviants_mask` trait + `corruption_clothing` modifier
+
+### Chaste Modifiers
+
+- [ ] `chaste_refusal`: +1 diplomacy, -2 intrigue, -20% stress gain multiplier
+- [ ] `chaste_defiance`: +2 diplomacy, +1 prowess, -15% stress gain multiplier
+- [ ] `chaste_last_stand`: +1 diplomacy, +2 prowess, +1 intrigue, -10% stress gain multiplier
 
 ---
 
