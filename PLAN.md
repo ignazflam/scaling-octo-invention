@@ -104,9 +104,9 @@ reveal event fires.
 - [x] **Decay → monthly:** `monthly_global_pulse` on_action added with `corrpitch.0012`; yearly `corrpitch.0009` remains as secondary decay. Idle threshold for 0012 is 1 (monthly), for 0009 is 2 (yearly).
 - [x] **Stat erosion on the turn (0007→0008):** `corruption_unresisting` modifier already applies (-2 diplomacy, -1 prowess, -1 intrigue) in 0007 immediate; 0008 does not add additional erosion beyond stress/prestige.
 - [x] **Chaste modifier effects:** `chaste_refusal` (+1 diplomacy, -2 intrigue, -20% stress), `chaste_defiance` (+2 diplomacy, +1 prowess, -15% stress), `chaste_last_stand` (+1 diplomacy, +2 prowess, +1 intrigue, -10% stress).
-- [ ] **Modifier icons and localization:** `corruption_scheme_*` modifiers have icons (intrigue_positive/mixed/negative); descriptions present. `corruption_clothing` has localization but no icon.
-- [ ] **Stat modifiers on outcomes:** stage 2 options apply `corruption_insistent`; stage 3 applies `corruption_unresisting`; outcome modifiers (escalation/settling/suspicious) apply to stage 1 branches.
-- [ ] **Carnalitas scene integration:** `carn_sex_scene_effect_v2` used in 0007; `court_whore`/deviant's mask traits in 0008; CBO/Carnalitas compatibility needs in-game verification.
+- [x] **Modifier icons and localization:** `corruption_scheme_*` modifiers have icons (intrigue_positive/mixed/negative); descriptions present. `corruption_clothing` has localization; TODO for CBO icon.
+- [x] **Stat modifiers on outcomes:** stage 2 options apply `corruption_insistent`; stage 3 applies `corruption_unresisting`; outcome modifiers (escalation/settling/suspicious) apply to stage 1 branches. All verified in code.
+- [ ] **Carnalitas scene integration:** `carn_sex_scene_effect_v2` used in 0007; `court_whore`/deviant's mask traits in 0008; needs in-game verification with CBO/Carnalitas enabled.
 
 **Review gate:** in-game test with arousal check, monthly decay, and CBO/Carnalitas scene integration; verify chaste modifier effects and aftermath payoff.
 
