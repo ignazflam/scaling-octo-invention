@@ -1,0 +1,12 @@
+# CK3 mod files to ignore
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+logs/
+*.csv
+.vscode/
+.idea/
+*.swp
+*~

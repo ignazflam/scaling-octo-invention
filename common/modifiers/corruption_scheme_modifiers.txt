@@ -1,0 +1,21 @@
+﻿# Outcome modifiers used by the corruption pitch choices.
+corruption_scheme_escalation = {
+	icon = intrigue_positive
+	intrigue = 5
+	stress_gain_mult = -0.10
+	health = 1
+}
+
+corruption_scheme_settling = {
+	icon = intrigue_mixed
+	intrigue = 2
+	stress_gain_mult = 0.05
+	fertility = 1
+}
+
+corruption_scheme_suspicious = {
+	icon = intrigue_negative
+	intrigue = -5
+	stress_gain_mult = 0.15
+	stress_gain_mult = 0.10
+}

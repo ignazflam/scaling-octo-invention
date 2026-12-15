@@ -1,0 +1,28 @@
+﻿# Corruption modifiers — stage modifiers erode stats.
+corruption_relentless = {
+	diplomacy = -1
+}
+
+corruption_insistent = {
+	diplomacy = -1
+	prowess = -1
+}
+
+corruption_unresisting = {
+	diplomacy = -2
+	prowess = -1
+	intrigue = -1
+}
+
+chaste_refusal = {
+}
+
+chaste_defiance = {
+}
+
+chaste_last_stand = {
+}
+
+corruption_clothing = {
+	# CBO revealing clothing portrait modifier
+}

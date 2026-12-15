@@ -1,0 +1,14 @@
+﻿# Corruption on_actions — hooked into the vanilla yearly pulse.
+# Redefines yearly_global_pulse (CK3 merges same-named blocks across mods).
+# The pulse runs for all characters; the event's trigger gates to corrupted ones.
+yearly_global_pulse = {
+	on_actions = { corruption_decay_yearly corruption_pitch_start_yearly }
+}
+
+corruption_decay_yearly = {
+	events = { corrpitch.0009 }
+}
+
+corruption_pitch_start_yearly = {
+	events = { corrpitch.0010 }
+}

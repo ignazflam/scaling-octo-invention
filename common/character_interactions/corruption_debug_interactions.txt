@@ -1,0 +1,37 @@
+﻿corruption_test_interaction = {
+	category = interaction_debug_main
+	icon = interface/debug_interaction.dds
+	is_shown = {
+		debug_only = yes
+	}
+	auto_accept = yes
+	on_accept = {
+		scope:recipient = {
+			save_scope_as = recipient
+			if = {
+				limit = { exists = liege }
+				liege = {
+					random_courtier = {
+						limit = {
+							is_adult = yes
+							is_courtier = yes
+							NOT = { this = scope:recipient }
+						}
+						save_scope_as = actor
+					}
+				}
+			}
+			else = {
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						is_courtier = yes
+						NOT = { this = scope:recipient }
+					}
+					save_scope_as = actor
+				}
+			}
+			trigger_event = corrpitch.0001
+		}
+	}
+}
