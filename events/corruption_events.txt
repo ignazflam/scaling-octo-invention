@@ -30,7 +30,9 @@ corrpitch.0001 = {
 	}
 
 	immediate = {
-		scope:recipient = { save_scope_as = corruption_recipient }
+		# Save the firing character (implicit scope = event target) as the recipient.
+		# Direct effect on the implicit scope; avoids scope:root resolving under console firing.
+		save_scope_as = corruption_recipient
 		# (corruption_recipient_root removed — unused variable warning)
 		# The scheme owner is the first offerer; choose a distinct second courtier
 		# from the target's liege's court (the target may not own a court herself).
@@ -60,6 +62,17 @@ corrpitch.0001 = {
 					}
 					save_scope_as = second_courtier
 				}
+			}
+		}
+		else = {
+			# No scheme context (standalone/console firing): still pick a distinct courtier
+			random_courtier = {
+				limit = {
+					is_adult = yes
+					is_courtier = yes
+					NOT = { this = scope:corruption_recipient }
+				}
+				save_scope_as = second_courtier
 			}
 		}
 	}
@@ -118,7 +131,7 @@ corrpitch.0002 = {
 	}
 
 	immediate = {
-		scope:root = { save_scope_as = corruption_recipient }
+		save_scope_as = corruption_recipient
 	}
 
 	# Accept the drink — stage 1, skill check determines outcome
@@ -239,7 +252,7 @@ corrpitch.0003 = {
 	}
 
 	immediate = {
-		scope:root = { save_scope_as = corruption_recipient }
+		save_scope_as = corruption_recipient
 	}
 
 	# Comply — stage 1, learning check can reduce escalation
@@ -393,12 +406,13 @@ corrpitch.0004 = {
 
 	option = {
 		name = corrpitch.0004.a
-		ai_chance = { base = 0.4 }		set_variable = { name = corruption_stage value = 2 }
+		ai_chance = { base = 0.4 }
+		set_variable = { name = corruption_stage value = 2 }
 		set_variable = { name = corruption_idle value = 0 }
 		add_character_modifier = {
 			modifier = corruption_insistent
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
@@ -413,7 +427,7 @@ corrpitch.0004 = {
 		add_character_modifier = {
 			modifier = chaste_last_stand
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
@@ -425,7 +439,7 @@ corrpitch.0004 = {
 		add_character_modifier = {
 			modifier = corruption_insistent
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 }
@@ -462,12 +476,13 @@ corrpitch.0005 = {
 
 	option = {
 		name = corrpitch.0005.a
-		ai_chance = { base = 0.5 }		set_variable = { name = corruption_stage value = 2 }
+		ai_chance = { base = 0.5 }
+		set_variable = { name = corruption_stage value = 2 }
 		set_variable = { name = corruption_idle value = 0 }
 		add_character_modifier = {
 			modifier = corruption_insistent
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
@@ -482,7 +497,7 @@ corrpitch.0005 = {
 		add_character_modifier = {
 			modifier = chaste_last_stand
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
@@ -494,7 +509,7 @@ corrpitch.0005 = {
 		add_character_modifier = {
 			modifier = corruption_insistent
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 }
@@ -531,12 +546,13 @@ corrpitch.0006 = {
 
 	option = {
 		name = corrpitch.0006.a
-		ai_chance = { base = 0.4 }		set_variable = { name = corruption_stage value = 2 }
+		ai_chance = { base = 0.4 }
+		set_variable = { name = corruption_stage value = 2 }
 		set_variable = { name = corruption_idle value = 0 }
 		add_character_modifier = {
 			modifier = corruption_insistent
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
@@ -551,7 +567,7 @@ corrpitch.0006 = {
 		add_character_modifier = {
 			modifier = chaste_last_stand
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
@@ -563,7 +579,7 @@ corrpitch.0006 = {
 		add_character_modifier = {
 			modifier = corruption_insistent
 		}
-	
+
 		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 }
@@ -695,6 +711,8 @@ corrpitch.0008 = {
 		add_trait = court_whore
 		add_stress = 10
 		add_prestige = 15
+		corruption_apply_clothing = yes
+		corruption_apply_underwear = yes
 	}
 
 	# Deviant's mask trait instead (just the trait — no complex payoff)

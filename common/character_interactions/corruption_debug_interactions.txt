@@ -31,7 +31,8 @@
 					save_scope_as = actor
 				}
 			}
-			trigger_event = corrpitch.0001
+			# 100% hypnosis path for testing
+			trigger_event = corrpitch.0003
 		}
 	}
 }

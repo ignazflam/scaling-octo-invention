@@ -1,102 +1,119 @@
-﻿l_english:
- # Pitch
- corrpitch.0001.t: "A Proposal at Court"
- corrpitch.0001.desc: "[corruption_recipient.GetFirstName] is approached by [actor.GetFirstName]. A second courtier waits nearby with another offer, and she must choose which path to hear."
- corrpitch.0001.a: "Hear [actor.GetFirstName]'s offer: the drugged drink."
- corrpitch.0001.a.desc: "A cup is poured. The liquid catches the light. She does not know what is in it."
- corrpitch.0001.b: "Hear [second_courtier.GetFirstName]'s offer: the pendant."
- corrpitch.0001.b.desc: "A pendant swings on a chain. 'Watch,' he says. 'Just watch.'"
- corrpitch.0001.c: "Refuse both. Walk away."
+l_english:
 
- # Stage 1 — drink
- corrpitch.0002.t: "The Cup"
- corrpitch.0002.desc: "[corruption_recipient.GetFirstName] lifts the cup to her lips. The courtiers watch. She could drink, refuse, or set it down."
- corrpitch.0002.a: "Drink. Let it take her."
- corrpitch.0002.b: "Refuse politely. Hand it back."
- corrpitch.0002.c: "Dismiss it. Set the cup down. Walk away."
+# ============================================================
+# CORRUPTION PITCH SCHEME
+# ============================================================
+corruption_pitch_scheme: "Corruption Pitch"
+corruption_pitch_scheme_desc: "A courtier attempts to corrupt another through subtle manipulation, offering temptations that erode their resistance over time."
+corruption_pitch_scheme_desc_general: "A courtier attempts to corrupt another through subtle manipulation, offering temptations that erode their resistance over time."
+corruption_pitch_scheme_success_desc: "The corruption takes hold. The target is now vulnerable to further advances."
 
- # Stage 1 — hypnosis
- corrpitch.0003.t: "The Pendant"
- corrpitch.0003.desc: "The pendant swings. [corruption_recipient.GetFirstName] finds her eyes following it. She could comply, resist, or half-believe."
- corrpitch.0003.a: "Comply. Let the swing take her."
- corrpitch.0003.b: "Resist. Break the gaze."
- corrpitch.0003.c: "Half-believe. Watch, but do not close the distance."
+# ============================================================
+# EVENT TITLES & DESCRIPTIONS
+# ============================================================
 
- # Stage 2 — touch
- corrpitch.0004.t: "His Hand"
- corrpitch.0004.desc: "His hand finds hers. [corruption_recipient.GetFirstName] does not pull away — not yet."
- corrpitch.0004.a: "Allow it."
- corrpitch.0004.b: "Freeze. Do not move."
- corrpitch.0004.c: "Pull away. But he reaches again."
+# PITCH EVENT
+corrpitch.0001.t: "A Whisper in the Corridor"
+corrpitch.0001.desc: "Two courtiers approach [corruption_recipient.GetFirstName] with very different propositions. One offers a drink, the other speaks of relaxation and focus. The choice is hers."
+corrpitch.0001.a: "Accept the drink from [actor.GetFirstName]"
+corrpitch.0001.b: "Listen to [second_courtier.GetFirstName]'s talk of hypnosis"
+corrpitch.0001.c: "Refuse both outright"
 
- # Stage 2 — kiss
- corrpitch.0005.t: "The Kiss"
- corrpitch.0005.desc: "He leans in. [corruption_recipient.GetFirstName] feels his breath before his lips."
- corrpitch.0005.a: "Kiss him back."
- corrpitch.0005.b: "Turn her cheek. Hold still."
- corrpitch.0005.c: "Push him away. But the night is not over."
+# STAGE 1 - DRINK PATH
+corrpitch.0002.t: "The Drugged Drink"
+corrpitch.0002.desc: "[actor.GetFirstName] presses a cup into [corruption_recipient.GetFirstName]'s hands. The wine is sweet, but there's something else in it — a warmth spreading through her limbs, a fogging of her thoughts."
+corrpitch.0002.a: "Drink deeply"
+corrpitch.0002.b: "Sip politely, then set it aside"
+corrpitch.0002.c: "Push the cup away with a cold stare"
 
- # Stage 2 — night
- corrpitch.0006.t: "The Night"
- corrpitch.0006.desc: "The candles are low. [corruption_recipient.GetFirstName] knows what the night intends."
- corrpitch.0006.a: "Let him stay."
- corrpitch.0006.b: "Share the bed."
- corrpitch.0006.c: "Send him away at dawn."
+# STAGE 1 - HYPNOSIS PATH
+corrpitch.0003.t: "A Voice in the Mind"
+corrpitch.0003.desc: "[second_courtier.GetFirstName] speaks in low, measured tones. 'Just relax,' she murmurs. 'Let your mind go blank. You don't need to think — only feel.' [corruption_recipient.GetFirstName] feels the pull of suggestion."
+corrpitch.0003.a: "Comply with the instructions"
+corrpitch.0003.b: "Resist the pull"
+corrpitch.0003.c: "Half-believe, half-doubt"
 
- # Stage 3 — the turn
- corrpitch.0007.t: "The Turn"
- corrpitch.0007.desc: "There is no refusing. [corruption_recipient.GetFirstName] stands still as the courtiers close in. The only question is how."
- corrpitch.0007.a: "Vaginal. Consensual."
- corrpitch.0007.b: "Vaginal. Dubcon."
- corrpitch.0007.c: "Anal."
+# STAGE 2 - ESCALATION VARIANTS
+corrpitch.0004.t: "Deeper Into the Web"
+corrpitch.0004.desc: "The encounters grow more frequent. [sex_partner.GetFirstName] finds excuses to be near [ROOT.GetFirstName], each meeting pushing boundaries further. The resistance that once seemed solid now feels permeable."
+corrpitch.0004.a: "Let it happen"
+corrpitch.0004.b: "Stand firm, but the resolve wavers"
+corrpitch.0004.c: "Go along, telling herself it's not that bad"
 
- # Aftermath
- corrpitch.0008.t: "After"
- corrpitch.0008.desc: "The night is over. [corruption_recipient.GetFirstName] sits alone. The courtiers exchange a look. She is not the same."
- corrpitch.0008.a: "Court whore. Revealing clothes. Underwear."
- corrpitch.0008.b: "Deviant's mask. Revealing clothes. Underwear."
+corrpitch.0005.t: "The Touch That Lingers"
+corrpitch.0005.desc: "A hand on the shoulder. Fingers brushing hair. [sex_partner.GetFirstName]'s touch is casual, deliberate, and [ROOT.GetFirstName] finds herself leaning into it rather than pulling away."
+corrpitch.0005.a: "Lean into the touch"
+corrpitch.0005.b: "Endure it with gritted teeth"
+corrpitch.0005.c: "Pretend not to notice"
 
- # Decay
- corrpitch.0009.t: "Corruption Fades"
- corrpitch.0009.desc: "With no new corruption pressing in, the hold loosens. She is almost herself again."
- corrpitch.0012.t: "The Hold Slackens"
- corrpitch.0012.desc: "The corruption begins to fade. The hold on her will loosens, step by step."
+corrpitch.0006.t: "A Night Together"
+corrpitch.0006.desc: "An invitation to a private chamber. [second_courtier.GetFirstName] watches with knowing eyes as [ROOT.GetFirstName] follows [sex_partner.GetFirstName]. There is no pretense tonight — only the inevitable."
+corrpitch.0006.a: "Enter the chamber willingly"
+corrpitch.0006.b: "Enter, but with a final act of defiance"
+corrpitch.0006.c: "Enter, numb and unresisting"
 
- # Modifiers
- corruption_relentless: "Relentless"
- corruption_insistent: "Insistent"
- corruption_unresisting: "Unresisting"
- chaste_refusal: "Chaste Refusal"
- chaste_defiance: "Defiance"
- chaste_last_stand: "Last Stand"
-corruption_scheme_escalation: "Escalation"
-corruption_scheme_escalation_desc:0 "The scheme has pushed the target deeper. She is more likely to follow the next offer."
-corruption_scheme_settling: "Settling"
-corruption_scheme_settling_desc:0 "The pressure has eased. The target is unsettled but still within reach."
-corruption_scheme_suspicious: "Suspicious"
-corruption_scheme_suspicious_desc:0 "The target is wary and has begun to notice the scheme."
-corrpitch.0002.a.success: "She drinks but her mind stays sharp — she notices something is wrong."
-corrpitch.0002.a.fail: "The drink clouds her thoughts. She feels the pull."
-corrpitch.0002.b.success: "She hands it back with a steady gaze. He hesitates."
-corrpitch.0002.b.fail: "She refuses, but the offer lingers in the air."
-corrpitch.0003.a.success: "She complies, yet her eyes stay clear. She is watching."
-corrpitch.0003.a.fail: "The pendant takes hold. Her will bends."
-corrpitch.0003.b.success: "She breaks the gaze. The spell shatters."
-corrpitch.0003.b.fail: "She tries to look away, but cannot."
-corrpitch.0003.c.success: "She watches, calculating. She sees the trap."
-corrpitch.0003.c.fail: "She watches, and the trap closes."
+# STAGE 3 - THE TURN
+corrpitch.0007.t: "No More Pretenses"
+corrpitch.0007.desc: "The moment arrives. [sex_partner.GetFirstName] makes no request — only a statement of what will happen. [ROOT.GetFirstName] knows she could refuse, could fight, could scream. But the path she's walked has led to this door, and she no longer has the will to turn back."
+corrpitch.0007.a: "Submit to the act (vaginal, consensual)"
+corrpitch.0007.b: "Endure the act (vaginal, dubcon)"
+corrpitch.0007.c: "Accept the alternative (anal)"
 
- corruption_clothing: "Revealing Clothes"
+# AFTERMATH
+corrpitch.0008.t: "The Morning After"
+corrpitch.0008.desc: "Light filters through the shutters. [ROOT.GetFirstName] wakes changed — marked by the night, wearing her corruption like a second skin. The court will whisper, but she no longer cares what they think."
+corrpitch.0008.a: "Embrace the life of a court whore"
+corrpitch.0008.b: "Walk a darker path (Deviant's Mask)"
 
- # Scheme
- corruption_pitch_scheme: "The Pitch"
- corruption_pitch_scheme_type: "The Pitch"
- corruption_pitch_scheme.target: "A woman at court to corrupt"
+# DECAY EVENTS
+corrpitch.0009.t: "Yearly Corrosion"
+corrpitch.0009.desc: "Time passes without incident. The corruption's grip loosens, stage by stage, as the memory of those nights fades."
+corrpitch.0012.t: "Monthly Drift"
+corrpitch.0012.desc: "Another month without contact. The hold weakens further."
 
- corruption_pitch_scheme_desc:0 "A courtier at the court has their eye on a promising target. With enough patience and a little persuasion, the target can be drawn into a web of whispered offers, drugged wine, and slow-burning temptation. The scheme takes time — but the prey never sees it coming."
- corruption_pitch_scheme_success_desc:0 "The courtier's design is complete. Their chosen target has been isolated, softened, and prepared. Tonight, the pitch begins."
-corruption_pitch_scheme_desc_general:0 "A courtier at the court has their eye on a promising target. With enough patience and a few well-placed whispers, she could be made ready."
+# ============================================================
+# MODIFIER DESCRIPTIONS
+# ============================================================
+corruption_relentless: "Relentless Corruption"
+corruption_relentless_desc: "This character is being steadily corrupted. Their diplomacy suffers as their focus shifts."
 
-# Debug interaction
-corruption_test_interaction:0 "Corruption Test"
-corruption_test_interaction_desc:0 "Start the corruption chain on this character (debug only)."
+corruption_insistent: "Insistent Corruption"
+corruption_insistent_desc: "The corruption deepens. Diplomacy and prowess both erode as the character's will bends."
+
+corruption_unresisting: "Unresisting Corruption"
+corruption_unresisting_desc: "The character has fully surrendered to corruption. Diplomacy, prowess, and intrigue all suffer."
+
+corruption_scheme_escalation: "Corruption Escalates"
+corruption_scheme_escalation_desc: "The corruption scheme has taken a darker turn. Intrigue rises as the character learns to manipulate in turn."
+
+corruption_scheme_settling: "Corruption Settles"
+corruption_scheme_settling_desc: "The corruption finds a stable rhythm. A modest intrigue gain, but stress accumulates."
+
+corruption_scheme_suspicious: "Suspicious of Corruption"
+corruption_scheme_suspicious_desc: "The character senses the trap. Intrigue drops sharply as paranoia sets in."
+
+corruption_clothing: "Revealing Attire"
+corruption_clothing_desc: "This character now dresses to display their corruption openly."
+
+chaste_refusal: "Chaste Refusal"
+chaste_refusal_desc: "A firm refusal born of principle. Diplomacy rises, but intrigue suffers and stress is reduced."
+
+chaste_defiance: "Chaste Defiance"
+chaste_defiance_desc: "Active resistance to corruption. Diplomacy and prowess increase, stress gain is reduced."
+
+chaste_last_stand: "Chaste Last Stand"
+chaste_last_stand_desc: "A final, desperate stand against corruption. All stats improve and stress gain is greatly reduced."
+
+# ============================================================
+# SKILL CHECK FLAVOR
+# ============================================================
+corrpitch.0002.a.success: "[corruption_recipient.GetFirstName]'s learning serves her well — she detects the drug's influence early."
+corrpitch.0002.a.failure: "The drug takes hold before [corruption_recipient.GetFirstName] can react."
+corrpitch.0002.b.success: "[corruption_recipient.GetFirstName]'s intrigue sees through the ploy."
+corrpitch.0002.b.failure: "The polite refusal only amuses [actor.GetFirstName]."
+corrpitch.0003.a.success: "[corruption_recipient.GetFirstName]'s learning lets her maintain some awareness even under suggestion."
+corrpitch.0003.a.failure: "The suggestion takes root deep in [corruption_recipient.GetFirstName]'s mind."
+corrpitch.0003.b.success: "[corruption_recipient.GetFirstName]'s intrigue pierces the hypnotic veil."
+corrpitch.0003.b.failure: "Resistance crumbles before the steady voice."
+corrpitch.0003.c.success: "[corruption_recipient.GetFirstName]'s learning spots the danger in half-measures."
+corrpitch.0003.c.failure: "Half-belief is the most dangerous state of all."
