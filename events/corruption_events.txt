@@ -547,7 +547,13 @@ corrpitch.0007 = {
 	option = {
 		name = corrpitch.0007.a
 		ai_chance = { base = 0.5 }
-		trigger = { exists = scope:sex_partner }
+		trigger = {
+			exists = scope:sex_partner
+			OR = {
+				NOT = { has_variable = caf_arousal_level }
+				var:caf_arousal_level >= 2
+			}
+		}
 		carn_sex_scene_character_is_giving_player_effect = yes
 		carn_sex_scene_is_consensual_effect = yes
 		carn_sex_scene_is_vaginal_effect = yes
@@ -559,7 +565,13 @@ corrpitch.0007 = {
 	option = {
 		name = corrpitch.0007.b
 		ai_chance = { base = 0.3 }
-		trigger = { exists = scope:sex_partner }
+		trigger = {
+			exists = scope:sex_partner
+			OR = {
+				NOT = { has_variable = caf_arousal_level }
+				var:caf_arousal_level >= 2
+			}
+		}
 		carn_sex_scene_character_is_giving_player_effect = yes
 		carn_sex_scene_is_dubcon_effect = yes
 		carn_sex_scene_is_vaginal_effect = yes
@@ -609,6 +621,8 @@ corrpitch.0008 = {
 		add_character_modifier = {
 			modifier = corruption_clothing
 		}
+		add_stress = 10
+		add_prestige = 15
 		# TODO: VERIFY — CBO underwear accessory application
 		# TODO: VERIFY — caf_arousal_level trigger name
 	}

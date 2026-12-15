@@ -59,6 +59,8 @@
  # Decay
  corrpitch.0009.t: "Corruption Fades"
  corrpitch.0009.desc: "With no new corruption pressing in, the hold loosens. She is almost herself again."
+ corrpitch.0012.t: "The Hold Slackens"
+ corrpitch.0012.desc: "The corruption begins to fade. The hold on her will loosens, step by step."
 
  # Modifiers
  corruption_relentless: "Relentless"

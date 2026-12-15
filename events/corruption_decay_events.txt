@@ -44,3 +44,50 @@ corrpitch.0009 = {
 		}
 	}
 }
+
+# Monthly decay — faster slip-back for higher stages
+corrpitch.0012 = {
+	type = character_event
+	title = corrpitch.0012.t
+	desc = corrpitch.0012.desc
+	hidden = yes
+
+	trigger = {
+		has_variable = corruption_stage
+		var:corruption_idle >= 1
+	}
+
+	immediate = {
+		change_variable = { name = corruption_idle add = 1 }
+
+		if = {
+			limit = {
+				var:corruption_idle >= 1
+				var:corruption_stage = 1
+			}
+			remove_variable = corruption_stage
+			remove_character_modifier = corruption_relentless
+			remove_variable = corruption_idle
+		}
+		else_if = {
+			limit = {
+				var:corruption_idle >= 1
+				var:corruption_stage = 2
+			}
+			set_variable = { name = corruption_stage value = 1 }
+			remove_character_modifier = corruption_insistent
+			add_character_modifier = corruption_relentless
+			set_variable = { name = corruption_idle value = 0 }
+		}
+		else_if = {
+			limit = {
+				var:corruption_idle >= 1
+				var:corruption_stage = 3
+			}
+			set_variable = { name = corruption_stage value = 2 }
+			remove_character_modifier = corruption_unresisting
+			add_character_modifier = corruption_insistent
+			set_variable = { name = corruption_idle value = 0 }
+		}
+	}
+}

@@ -4,9 +4,16 @@
 yearly_global_pulse = {
 	on_actions = { corruption_decay_yearly corruption_pitch_start_yearly }
 }
+monthly_global_pulse = {
+	on_actions = { corruption_decay_monthly }
+}
 
 corruption_decay_yearly = {
 	events = { corrpitch.0009 }
+}
+
+corruption_decay_monthly = {
+	events = { corrpitch.0012 }
 }
 
 corruption_pitch_start_yearly = {
