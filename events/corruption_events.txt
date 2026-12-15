@@ -17,7 +17,7 @@ corrpitch.0001 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:root
+		character = scope:second_courtier
 		animation = conversation
 	}
 	override_background = {
@@ -105,7 +105,7 @@ corrpitch.0002 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:root
+		character = scope:second_courtier
 		animation = conversation
 	}
 	override_background = {
@@ -524,7 +524,7 @@ corrpitch.0006 = {
 	immediate = {
 		random_courtier = {
 			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
-			save_scope_as = sex_partner
+			save_scope_as = second_courtier
 		}
 		add_character_flag = corruption_stage2_done
 	}
@@ -693,17 +693,8 @@ corrpitch.0008 = {
 		name = corrpitch.0008.a
 		ai_chance = { base = 0.6 }
 		add_trait = court_whore
-		add_character_modifier = {
-			modifier = corruption_clothing
-		}
 		add_stress = 10
 		add_prestige = 15
-		hidden_effect = {
-			# Reuse Arousal revealing clothes effect (sets wearing_revealing_clothes_2 flag)
-			corruption_apply_clothing = yes
-			# Apply underwear (similar to arousal revealing clothes but different sliders)
-			corruption_apply_underwear = yes
-		}
 	}
 
 	# Deviant's mask trait instead (just the trait — no complex payoff)
