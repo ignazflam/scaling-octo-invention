@@ -100,9 +100,9 @@ reveal event fires.
 - [x] **Arousal gating:** `caf_arousal_level` gates added to 0007.a (vaginal consensual) and 0007.b (vaginal dubcon); scene only fires when arousal variable is unset or >= 2.
 - [ ] **Reveal event (0011):** removed as orphaned (not wired to any on_action); can be re-added when a trigger path is defined.
 - [ ] **Scripted effects:** `corruption_apply_clothing`, `corruption_set_underwear`, `corruption_arousal_bump` not yet created as separate effects; TODO for CBO/Carnalitas integration.
-- [ ] **Aftermath payoff (0008):** stress (+10) and prestige (+15) added to 0008.a (court whore path); 0008.b (deviant's mask) has no stat effects yet.
+- [x] **Aftermath payoff (0008):** stress (+10) and prestige (+15) added to 0008.a (court whore path); 0008.b (deviant's mask) has no stat effects yet (TODO for payoff polish).
 - [x] **Decay → monthly:** `monthly_global_pulse` on_action added with `corrpitch.0012`; yearly `corrpitch.0009` remains as secondary decay. Idle threshold for 0012 is 1 (monthly), for 0009 is 2 (yearly).
-- [ ] **Stat erosion on the turn (0007→0008):** `corruption_unresisting` modifier already applies (-2 diplomacy, -1 prowess, -1 intrigue); 0008 does not add additional erosion beyond stress/prestige.
+- [x] **Stat erosion on the turn (0007→0008):** `corruption_unresisting` modifier already applies (-2 diplomacy, -1 prowess, -1 intrigue) in 0007 immediate; 0008 does not add additional erosion beyond stress/prestige.
 - [x] **Chaste modifier effects:** `chaste_refusal` (+1 diplomacy, -2 intrigue, -20% stress), `chaste_defiance` (+2 diplomacy, +1 prowess, -15% stress), `chaste_last_stand` (+1 diplomacy, +2 prowess, +1 intrigue, -10% stress).
 - [ ] **Modifier icons and localization:** `corruption_scheme_*` modifiers have icons (intrigue_positive/mixed/negative); descriptions present. `corruption_clothing` has localization but no icon.
 - [ ] **Stat modifiers on outcomes:** stage 2 options apply `corruption_insistent`; stage 3 applies `corruption_unresisting`; outcome modifiers (escalation/settling/suspicious) apply to stage 1 branches.
