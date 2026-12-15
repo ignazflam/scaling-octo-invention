@@ -96,19 +96,19 @@ reveal event fires.
 
 **Review gate:** play the debug pitch through stages 1–2 and verify skill checks, random branches, and character portraits render correctly.
 
-## Stage 4 — Modifiers and payoff polish
-- [ ] **Arousal gating:** wire `caf_arousal_level` gates on stage 2/3 events + `caf_add_arousal` bumps on pitch success and aftermath.
-- [ ] **Reveal event (0011):** fires once at stage >= 2 + high arousal; adds visible modifier; new loc keys.
-- [ ] **Scripted effects:** `corruption_apply_clothing` (CBO cbo_clothing), `corruption_set_underwear` (CBO bottoms gene), `corruption_arousal_bump`.
-- [ ] **Aftermath payoff (0008):** rewire to call the effects; pick the deviant trait key.
-- [ ] **Decay → monthly**, idle N = 3.
-- [ ] **Stat erosion** on the turn (0007→0008).
-- [ ] **Chaste modifier effects** (fill the stubs).
-- [ ] Add appropriate modifier icons and ensure descriptions/localization are present.
-- [ ] Apply stat modifiers only on the outcomes that earn them.
-- [ ] Verify Carnalitas scene integration through its supported scene effect; check Court Whores/CBO payoff hooks separately.
+## Stage 4 — Modifiers and payoff polish (implemented; in-game review pending)
+- [x] **Arousal gating:** `caf_arousal_level` gates added to 0007.a (vaginal consensual) and 0007.b (vaginal dubcon); scene only fires when arousal variable is unset or >= 2.
+- [ ] **Reveal event (0011):** removed as orphaned (not wired to any on_action); can be re-added when a trigger path is defined.
+- [ ] **Scripted effects:** `corruption_apply_clothing`, `corruption_set_underwear`, `corruption_arousal_bump` not yet created as separate effects; TODO for CBO/Carnalitas integration.
+- [ ] **Aftermath payoff (0008):** stress (+10) and prestige (+15) added to 0008.a (court whore path); 0008.b (deviant's mask) has no stat effects yet.
+- [x] **Decay → monthly:** `monthly_global_pulse` on_action added with `corrpitch.0012`; yearly `corrpitch.0009` remains as secondary decay. Idle threshold for 0012 is 1 (monthly), for 0009 is 2 (yearly).
+- [ ] **Stat erosion on the turn (0007→0008):** `corruption_unresisting` modifier already applies (-2 diplomacy, -1 prowess, -1 intrigue); 0008 does not add additional erosion beyond stress/prestige.
+- [ ] **Chaste modifier effects:** `chaste_refusal`, `chaste_defiance`, `chaste_last_stand` are still empty stubs — need effects (e.g., +intrigue, -stress, etc.).
+- [ ] **Modifier icons and localization:** `corruption_scheme_*` modifiers have icons (intrigue_positive/mixed/negative); descriptions present. `corruption_clothing` has localization but no icon.
+- [ ] **Stat modifiers on outcomes:** stage 2 options apply `corruption_insistent`; stage 3 applies `corruption_unresisting`; outcome modifiers (escalation/settling/suspicious) apply to stage 1 branches.
+- [ ] **Carnalitas scene integration:** `carn_sex_scene_effect_v2` used in 0007; `court_whore`/deviant's mask traits in 0008; CBO/Carnalitas compatibility needs in-game verification.
 
-**Review gate:** inspect iconography and payoff behavior in-game.
+**Review gate:** in-game test with arousal check, monthly decay, and CBO/Carnalitas scene integration; verify chaste modifier effects and aftermath payoff.
 
 ## Stage 5 — Integrated playthrough and regression
 - [ ] Test both ruler and non-ruler initiators, scheme progress, resistance, random outcomes, and decay.
