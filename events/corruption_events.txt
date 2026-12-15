@@ -31,7 +31,7 @@ corrpitch.0001 = {
 
 	immediate = {
 		scope:recipient = { save_scope_as = corruption_recipient }
-		set_variable = { name = corruption_recipient_root value = 1 }
+		# (corruption_recipient_root removed — unused variable warning)
 		# The scheme owner is the first offerer; choose a distinct second courtier
 		# from the target's liege's court (the target may not own a court herself).
 		if = {
