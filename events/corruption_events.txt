@@ -17,7 +17,7 @@ corrpitch.0001 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:actor
+		character = scope:root
 		animation = conversation
 	}
 	override_background = {
@@ -105,7 +105,7 @@ corrpitch.0002 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:actor
+		character = scope:root
 		animation = conversation
 	}
 	override_background = {
@@ -115,6 +115,10 @@ corrpitch.0002 = {
 	trigger = {
 		always = yes
 		NOT = { has_variable = corruption_stage }
+	}
+
+	immediate = {
+		scope:root = { save_scope_as = corruption_recipient }
 	}
 
 	# Accept the drink — stage 1, skill check determines outcome
@@ -135,24 +139,24 @@ corrpitch.0002 = {
 				trigger = { learning >= 10 }
 				add_character_modifier = { modifier = corruption_scheme_settling }
 				add_character_modifier = { modifier = chaste_defiance }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			15 = {
 				trigger = { NOT = { learning >= 10 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			20 = {
 				trigger = { intrigue >= 8 }
 				add_character_modifier = { modifier = corruption_scheme_suspicious }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
 			15 = {
 				trigger = { NOT = { intrigue >= 8 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
-			20 = { trigger_event = { id = corrpitch.0006 days = 180 } }
+			20 = { trigger_event = { id = corrpitch.0006 days = 30 } }
 		}
 	}
 
@@ -173,24 +177,24 @@ corrpitch.0002 = {
 			30 = {
 				trigger = { intrigue >= 12 }
 				add_character_modifier = { modifier = corruption_scheme_suspicious }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			20 = {
 				trigger = { NOT = { intrigue >= 12 } }
 				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			15 = {
 				trigger = { learning >= 10 }
 				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
 			15 = {
 				trigger = { NOT = { learning >= 10 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
-			20 = { trigger_event = { id = corrpitch.0006 days = 180 } }
+			20 = { trigger_event = { id = corrpitch.0006 days = 30 } }
 		}
 	}
 
@@ -222,7 +226,7 @@ corrpitch.0003 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:second_courtier
+		character = scope:root
 		animation = conversation
 	}
 	override_background = {
@@ -232,6 +236,10 @@ corrpitch.0003 = {
 	trigger = {
 		always = yes
 		NOT = { has_variable = corruption_stage }
+	}
+
+	immediate = {
+		scope:root = { save_scope_as = corruption_recipient }
 	}
 
 	# Comply — stage 1, learning check can reduce escalation
@@ -251,24 +259,24 @@ corrpitch.0003 = {
 			30 = {
 				trigger = { learning >= 10 }
 				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			15 = {
 				trigger = { NOT = { learning >= 10 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			20 = {
 				trigger = { intrigue >= 8 }
 				add_character_modifier = { modifier = corruption_scheme_suspicious }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
 			15 = {
 				trigger = { NOT = { intrigue >= 8 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
-			20 = { trigger_event = { id = corrpitch.0006 days = 180 } }
+			20 = { trigger_event = { id = corrpitch.0006 days = 30 } }
 		}
 	}
 
@@ -292,24 +300,24 @@ corrpitch.0003 = {
 			20 = {
 				trigger = { intrigue >= 14 }
 				add_character_modifier = { modifier = corruption_scheme_suspicious }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			20 = {
 				trigger = { NOT = { intrigue >= 14 } }
 				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			20 = {
 				trigger = { learning >= 10 }
 				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
 			20 = {
 				trigger = { NOT = { learning >= 10 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
-			20 = { trigger_event = { id = corrpitch.0006 days = 180 } }
+			20 = { trigger_event = { id = corrpitch.0006 days = 30 } }
 		}
 	}
 
@@ -327,24 +335,24 @@ corrpitch.0003 = {
 			25 = {
 				trigger = { learning >= 12 }
 				add_character_modifier = { modifier = corruption_scheme_suspicious }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			20 = {
 				trigger = { NOT = { learning >= 12 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0004 days = 180 }
+				trigger_event = { id = corrpitch.0004 days = 30 }
 			}
 			15 = {
 				trigger = { intrigue >= 10 }
 				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
 			20 = {
 				trigger = { NOT = { intrigue >= 10 } }
 				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0005 days = 180 }
+				trigger_event = { id = corrpitch.0005 days = 30 }
 			}
-			20 = { trigger_event = { id = corrpitch.0006 days = 180 } }
+			20 = { trigger_event = { id = corrpitch.0006 days = 30 } }
 		}
 	}
 }
@@ -358,6 +366,17 @@ corrpitch.0004 = {
 	title = corrpitch.0004.t
 	desc = corrpitch.0004.desc
 	theme = intrigue
+	left_portrait = {
+		character = scope:root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:root
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
 
 	trigger = {
 		var:corruption_stage = 1
@@ -365,6 +384,10 @@ corrpitch.0004 = {
 	}
 
 	immediate = {
+		random_courtier = {
+			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+			save_scope_as = sex_partner
+		}
 		add_character_flag = corruption_stage2_done
 	}
 
@@ -376,7 +399,7 @@ corrpitch.0004 = {
 			modifier = corruption_insistent
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
 	option = {
@@ -391,7 +414,7 @@ corrpitch.0004 = {
 			modifier = chaste_last_stand
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
 	option = {
@@ -403,7 +426,7 @@ corrpitch.0004 = {
 			modifier = corruption_insistent
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 }
 
@@ -412,6 +435,17 @@ corrpitch.0005 = {
 	title = corrpitch.0005.t
 	desc = corrpitch.0005.desc
 	theme = intrigue
+	left_portrait = {
+		character = scope:root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:root
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
 
 	trigger = {
 		var:corruption_stage = 1
@@ -419,6 +453,10 @@ corrpitch.0005 = {
 	}
 
 	immediate = {
+		random_courtier = {
+			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+			save_scope_as = sex_partner
+		}
 		add_character_flag = corruption_stage2_done
 	}
 
@@ -430,7 +468,7 @@ corrpitch.0005 = {
 			modifier = corruption_insistent
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
 	option = {
@@ -445,7 +483,7 @@ corrpitch.0005 = {
 			modifier = chaste_last_stand
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
 	option = {
@@ -457,7 +495,7 @@ corrpitch.0005 = {
 			modifier = corruption_insistent
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 }
 
@@ -466,6 +504,17 @@ corrpitch.0006 = {
 	title = corrpitch.0006.t
 	desc = corrpitch.0006.desc
 	theme = intrigue
+	left_portrait = {
+		character = scope:root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:root
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
 
 	trigger = {
 		var:corruption_stage = 1
@@ -473,6 +522,10 @@ corrpitch.0006 = {
 	}
 
 	immediate = {
+		random_courtier = {
+			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+			save_scope_as = sex_partner
+		}
 		add_character_flag = corruption_stage2_done
 	}
 
@@ -484,7 +537,7 @@ corrpitch.0006 = {
 			modifier = corruption_insistent
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
 	option = {
@@ -499,7 +552,7 @@ corrpitch.0006 = {
 			modifier = chaste_last_stand
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 
 	option = {
@@ -511,7 +564,7 @@ corrpitch.0006 = {
 			modifier = corruption_insistent
 		}
 	
-		trigger_event = { id = corrpitch.0007 days = 180 }
+		trigger_event = { id = corrpitch.0007 days = 30 }
 	}
 }
 
@@ -524,6 +577,17 @@ corrpitch.0007 = {
 	title = corrpitch.0007.t
 	desc = corrpitch.0007.desc
 	theme = intrigue
+	left_portrait = {
+		character = scope:root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:sex_partner
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
 
 	trigger = {
 		var:corruption_stage = 2
@@ -603,6 +667,17 @@ corrpitch.0008 = {
 	title = corrpitch.0008.t
 	desc = corrpitch.0008.desc
 	theme = intrigue
+	left_portrait = {
+		character = scope:root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:root
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
 
 	trigger = {
 		var:corruption_stage = 3
