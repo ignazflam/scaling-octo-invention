@@ -6,7 +6,92 @@
 - Use CK3's native secret-scheme progress as the accumulating meter, with a hidden character stage variable for event gating. No visible trait is needed for progress.
 - Keep a review checkpoint after each stage. Do not begin the next stage until the current stage has been reported and reviewed.
 
-## Concept v0.2 — the escalation arc (target spec)
+## Hypnosis Arc v0.3 — SPEC FOR IMPLEMENTER (supersedes Concept v0.2 where they conflict)
+> PLAN ONLY. No code was written in the planning session. A separate session/model implements and tests.
+> Work stage by stage; at each review gate stop, report evidence (audit, startup test, error.log, debug.log fire check) and wait for the user.
+
+### Decisions confirmed by the user
+- Token thresholds: **1–5 = stage 1, 6–10 = stage 2, 11–15 = stage 3, 16–20 = stage 4**. Token is hidden from the player.
+- Scope for now: **hypnosis path only**, 4 stages. The path roll must be extensible (more paths later = more list entries).
+- **Drink path is REMOVED** (not parked): delete corrpitch.0002 + its loc/skill-check keys, remove option 0001.a, rework 0001 accordingly.
+- **Player may be initiator, victim, or both.** See perspective matrix.
+- Stage meaning: S1 gentle hypnosis; S2 sexual suggestions; S3 hypnosis + strong sexual suggestions; S4 victim is mind-controlled and steered by the initiator.
+- **Mind control DECAYS** (confirmed): no token floor. Stage 4 slips back like any other stage when sessions stop; control ends when points drop below 16. Initiator can keep it up with sessions/commands (a reinforcement session resets idle). No Carnalitas `slave` trait (own variables + hidden modifier instead).
+- **Repeat corruption by another initiator gets bonuses** (confirmed; numbers are defaults, tune in playtest): the victim keeps her residual points/stage (decayed over time), so a new initiator does NOT start from 0. See "Repeat corruption" below.
+
+### Perspective matrix (who gets which event)
+| Initiator | Victim | Path choice | Events fired |
+|---|---|---|---|
+| Player | AI | Player picks path in the start interaction (only hypnosis for now) | Initiator-side session events with choices. Victim side resolved silently (hidden_effect). |
+| AI | Player | Random roll at scheme start (weighted list) | Victim-side events (resist/yield options, narrative only, token never shown). |
+| Player | Player (both) | Player picks | Both sides fire. |
+| AI | AI | Random roll | No events. Same effects applied silently via a shared scripted effect. |
+Rule: every session has ONE shared scripted effect that applies mechanical results; the initiator-side and victim-side events only add choices/flavor and call it. Never duplicate the math.
+
+### Repeat corruption (new initiator on an already-corrupted victim)
+- The pitch scheme `allow` must no longer require `NOT has_variable corruption_stage`; instead allow victims who have residual points (and still block a victim who is already actively targeted by the same scheme, or whose current controller is the would-be initiator).
+- Residual state persists on the victim: `corruption_points` (after decay), `hyp_anchor`, hidden `suggestible` modifier. New scheme start does NOT reset them.
+- **Bonuses for the new initiator (defaults):** (a) session 1 starts from the victim's current stage, not stage 1 — skip lower-stage pool events already seen (stage-done flags); (b) +1 token on every session while residual points ≥ 6; (c) scheme progress speed bonus scaled by stage (e.g. +10% per stage reached); (d) lower base suspicion; (e) at residual S4 the first session can take over control immediately.
+- **Takeover:** `corruption_initiator` is overwritten with the new initiator. The previous initiator loses the controller role (hook stays only until it expires). Optional flavor: rival/jealousy event for the old initiator if player-controlled.
+- Victim-side events should vary text when a different person takes over ("another voice, but the words feel familiar").
+- Decay applies to residual points while no one is working on her, so the bonus fades over time.
+
+### Hidden state (all on the victim; never shown as trait/UI)
+`corruption_points` (0–20), `corruption_stage` (1–4, DERIVED from points by one scripted effect, keeps existing decay/gating compatible), `corruption_path` (flag:hypnosis), `corruption_initiator` (character), `corruption_suspicion`, `corruption_idle`, plus flags `hyp_anchor`, stage-done flags. Every variable set must also be read somewhere (unused-variable log errors).
+Single entry point effect: add points → clamp 0–20 → recompute stage → if stage increased, fire that stage's threshold event(s).
+
+### Flow
+1. **Start.** Hostile scheme (`category = hostile`): player starts it via a character interaction; AI starts it via a pulse that has character scope (NOT `yearly_global_pulse`; use `five_year_everyone_pulse` or a global pulse that iterates characters). `on_start`: roll/assign path, store initiator on victim. Completion = session 1 (+1 token). Scheme is the entry point only; it does not loop.
+2. **Sessions.** After scheme completion sessions run from a recurring driver: player-initiator gets a cooldown interaction ("Hypnosis session"); AI gets a monthly roll. Each stage has its own on_action `random_events` pool (flags/triggers prevent repeats). Test cadence 30 days, production 2–3 months (make it one constant).
+3. **Points per session:** +1 base, +2 on success, 0 on failure, −1 on discovery/strong resistance. Victim learning/intrigue and traits like chaste/stubborn lower gain; `hyp_anchor` and stress raise it. Roughly 3–5 sessions per stage, ~15 for the whole arc.
+4. **Thresholds** fire a one-off milestone event with a bigger reward (below).
+5. **Decay:** −1 token after ~3 idle months (use a character-scope pulse), at every stage including 4; no floor. Control (stage 4) is lost when points fall below 16.
+6. **Exposure:** `corruption_suspicion` over a limit → discovery event (scandal; initiator punished: dread/imprisonment/opinion; victim freed or stage reduced).
+
+### Event ID layout (namespace stays `corrpitch`, one namespace for the whole mod)
+Stage N block = 1N00–1N99. Initiator-side 1N01–1N39, victim-side 1N41–1N79, silent resolver 1N80, threshold initiator 1N90, threshold victim 1N91. Stage 4 block 14xx also holds the control/command/end events. Legacy 0001, 0003–0012 are reworked/kept per cleanup list below.
+
+### Content spec (title / synopsis / rewards). Loc is English; tone escalates, deniable early and explicit late.
+**Stage 1 (1–5) gentle hypnosis**
+- 1101 A Soothing Voice — "help for insomnia", guided relaxation. Victim stress −8, opinion of initiator +5, +1 token.
+- 1102 The Pendulum — fixation object. +2 token, suspicion +1.
+- 1103 Lost Minutes — victim notices missing time; options dismiss/ask/avoid. Dismiss +1 token; avoid −1.
+- 1104 The Anchor Word — trigger word planted. Sets `hyp_anchor` (next sessions +1 token).
+- 1190/1191 She Sleeps Deeper (threshold 1→2) — first trance without resistance. Initiator: weak hook. Victim: hidden `suggestible` modifier.
+**Stage 2 (6–10) sexual suggestions**
+- 1201 Warm Dreams — suggested dreams of the initiator. Arousal +1 (`caf_add_arousal`), stress +5.
+- 1202 A Touch That Lingers — non-penetrative touch feels good. +1 token, opinion +8.
+- 1203 The Wrong Name — blushing/slip in public, witness (`second_courtier`) notices. Suspicion +1, scandal chance.
+- 1204 Restless Nights — victim seeks the initiator out. Arousal +1, +1 token.
+- 1290/1291 The Door Ajar (2→3) — she asks for the next session. Arousal floor ≥2, piety −15.
+**Stage 3 (11–15) deep hypnosis + strong suggestions**
+- 1301 Deep Trance — explicit suggestions (desire / obedience / forget). +2 token; personality shift toward lustful via Carnalitas personality-replacement effects.
+- 1302 Command Performance — sex scene under trance, dubcon flag via `carn_sex_scene_effect_v2`. Arousal +2, stress initiator −10 / victim +10.
+- 1303 Display — suggested revealing dress / undressing at court. `corruption_apply_clothing` (flag `wearing_revealing_clothes_2`), victim prestige −10, scandal risk.
+- 1304 Shared — optional third party. +1 token, suspicion +2.
+- 1305 Forget It — amnesia order. Suspicion −2, +1 token.
+- 1390/1391 The Last Door (3→4) — deepest session installs the "master". Sets controller = initiator. Initiator: strong hook. Victim: 2nd personality shift, piety −25.
+**Stage 4 (16–20) mind control**
+- 1401 She Kneels — full control established; hidden `controlled` modifier; `corruption_apply_underwear`.
+- 1410+ Commands (initiator interactions, 1-year cooldown each): Sex (carn scene), Spy (obtain a secret from victim's court), Tribute (victim gives gold, % of income), Vote (support in faction/council). AI initiator picks a random command on a slow pulse.
+- 1420 Release / Broken Chain — initiator dies, releases her, or control decays below 16; control removed, victim stress/trauma.
+- 1430 Discovery — control found out; scandal, initiator punished.
+
+### Verified hooks vs to-verify
+Verified in installed stack: `caf_add_arousal`, `caf_arousal_level` (var, guard with has_variable), `carn_sex_scene_*` + `carn_sex_scene_effect_v2`, `carn_create_personality_replacement_effect` / `carn_resolve_personality_replacement_effect`, `court_whore` (Court Whores), existing own effects `corruption_apply_clothing/underwear`, `deviants_*` trait keys (not `deviants_mask`).
+Verify before coding: hostile-category scheme appears via own interaction; scheme `on_start` scopes; `five_year_everyone_pulse` fires with character scope; `add_hook` secret/strong-hook syntax; opinion modifier definition file; whether `secret` acquisition effect fits the Spy command.
+
+### Implementation stages (each ends with a review gate)
+- **H0 Cleanup:** remove drink path (0002, option 0001.a, loc, skill-check keys), rework 0001; fix AI start (dead global-pulse caller); add `category = hostile` + player start interaction. Gate: startup clean, AI/player start works in a save.
+- **H1 Token engine:** points/stage variables, single add-points effect, path roll at scheme start, session driver, decay rewrite. Gate: debug console can advance tokens 0→20 and stages flip correctly.
+- **H2 Stage 1 content** (events, loc, rewards, both perspectives). Gate: in-game review.
+- **H3 Stage 2 content.** **H4 Stage 3 content** (sex scenes, personality, clothing). **H5 Stage 4** (control state, commands, end events). One gate each.
+- **H6 Integration:** exposure/discovery, repeat-corruption takeover and bonuses, AI-vs-AI silent path, all four perspective combinations, regression.
+Every gate: static audit (`audit.py`), `ck3_test.sh`, independent error.log check (compare mtime), debug.log fire check. Follow the pitfalls in the `ck3-modding` skill (UTF-8 BOM, tabs, one namespace, scope saving per event, portrait scopes, var: syntax).
+
+---
+
+## Concept v0.2 — the escalation arc (LEGACY; superseded by Hypnosis Arc v0.3 where they conflict, e.g. drink path removed)
 A courtier pitches the victim through 4 escalation stages. A **hidden**
 `corruption_stage` (0–3) drives everything and is only **revealed** once a
 reveal event fires.
