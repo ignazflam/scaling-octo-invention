@@ -1,4 +1,4 @@
-l_english:
+﻿l_english:
 
 # ============================================================
 # CORRUPTION PITCH SCHEME
@@ -35,33 +35,33 @@ corrpitch.0003.c: "Half-believe, half-doubt"
 
 # STAGE 2 - ESCALATION VARIANTS
 corrpitch.0004.t: "Deeper Into the Web"
-corrpitch.0004.desc: "The encounters grow more frequent. [sex_partner.GetFirstName] finds excuses to be near [ROOT.GetFirstName], each meeting pushing boundaries further. The resistance that once seemed solid now feels permeable."
+corrpitch.0004.desc: "The encounters grow more frequent. [sex_partner.GetFirstName] finds excuses to be near [ROOT.Char.GetFirstName], each meeting pushing boundaries further. The resistance that once seemed solid now feels permeable."
 corrpitch.0004.a: "Let it happen"
 corrpitch.0004.b: "Stand firm, but the resolve wavers"
 corrpitch.0004.c: "Go along, telling herself it's not that bad"
 
 corrpitch.0005.t: "The Touch That Lingers"
-corrpitch.0005.desc: "A hand on the shoulder. Fingers brushing hair. [sex_partner.GetFirstName]'s touch is casual, deliberate, and [ROOT.GetFirstName] finds herself leaning into it rather than pulling away."
+corrpitch.0005.desc: "A hand on the shoulder. Fingers brushing hair. [sex_partner.GetFirstName]'s touch is casual, deliberate, and [ROOT.Char.GetFirstName] finds herself leaning into it rather than pulling away."
 corrpitch.0005.a: "Lean into the touch"
 corrpitch.0005.b: "Endure it with gritted teeth"
 corrpitch.0005.c: "Pretend not to notice"
 
 corrpitch.0006.t: "A Night Together"
-corrpitch.0006.desc: "An invitation to a private chamber. [second_courtier.GetFirstName] watches with knowing eyes as [ROOT.GetFirstName] follows [sex_partner.GetFirstName]. There is no pretense tonight — only the inevitable."
+corrpitch.0006.desc: "An invitation to a private chamber. [second_courtier.GetFirstName] watches with knowing eyes as [ROOT.Char.GetFirstName] follows [sex_partner.GetFirstName]. There is no pretense tonight — only the inevitable."
 corrpitch.0006.a: "Enter the chamber willingly"
 corrpitch.0006.b: "Enter, but with a final act of defiance"
 corrpitch.0006.c: "Enter, numb and unresisting"
 
 # STAGE 3 - THE TURN
 corrpitch.0007.t: "No More Pretenses"
-corrpitch.0007.desc: "The moment arrives. [sex_partner.GetFirstName] makes no request — only a statement of what will happen. [ROOT.GetFirstName] knows she could refuse, could fight, could scream. But the path she's walked has led to this door, and she no longer has the will to turn back."
+corrpitch.0007.desc: "The moment arrives. [sex_partner.GetFirstName] makes no request — only a statement of what will happen. [ROOT.Char.GetFirstName] knows she could refuse, could fight, could scream. But the path she's walked has led to this door, and she no longer has the will to turn back."
 corrpitch.0007.a: "Submit to the act (vaginal, consensual)"
 corrpitch.0007.b: "Endure the act (vaginal, dubcon)"
 corrpitch.0007.c: "Accept the alternative (anal)"
 
 # AFTERMATH
 corrpitch.0008.t: "The Morning After"
-corrpitch.0008.desc: "Light filters through the shutters. [ROOT.GetFirstName] wakes changed — marked by the night, wearing her corruption like a second skin. The court will whisper, but she no longer cares what they think."
+corrpitch.0008.desc: "Light filters through the shutters. [ROOT.Char.GetFirstName] wakes changed — marked by the night, wearing her corruption like a second skin. The court will whisper, but she no longer cares what they think."
 corrpitch.0008.a: "Embrace the life of a court whore"
 corrpitch.0008.b: "Walk a darker path (Deviant's Mask)"
 

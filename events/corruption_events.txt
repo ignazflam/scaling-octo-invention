@@ -239,7 +239,7 @@ corrpitch.0003 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:root
+		character = root
 		animation = conversation
 	}
 	override_background = {
@@ -380,11 +380,11 @@ corrpitch.0004 = {
 	desc = corrpitch.0004.desc
 	theme = intrigue
 	left_portrait = {
-		character = scope:root
+		character = root
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:root
+		character = root
 		animation = conversation
 	}
 	override_background = {
@@ -450,11 +450,11 @@ corrpitch.0005 = {
 	desc = corrpitch.0005.desc
 	theme = intrigue
 	left_portrait = {
-		character = scope:root
+		character = root
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:root
+		character = root
 		animation = conversation
 	}
 	override_background = {
@@ -520,11 +520,11 @@ corrpitch.0006 = {
 	desc = corrpitch.0006.desc
 	theme = intrigue
 	left_portrait = {
-		character = scope:root
+		character = root
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:root
+		character = root
 		animation = conversation
 	}
 	override_background = {
@@ -539,6 +539,15 @@ corrpitch.0006 = {
 	immediate = {
 		random_courtier = {
 			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+			save_scope_as = sex_partner
+		}
+		random_courtier = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				NOT = { this = root }
+				NOT = { this = scope:sex_partner }
+			}
 			save_scope_as = second_courtier
 		}
 		add_character_flag = corruption_stage2_done
@@ -594,7 +603,7 @@ corrpitch.0007 = {
 	desc = corrpitch.0007.desc
 	theme = intrigue
 	left_portrait = {
-		character = scope:root
+		character = root
 		animation = idle
 	}
 	right_portrait = {
@@ -684,11 +693,11 @@ corrpitch.0008 = {
 	desc = corrpitch.0008.desc
 	theme = intrigue
 	left_portrait = {
-		character = scope:root
+		character = root
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:root
+		character = root
 		animation = conversation
 	}
 	override_background = {
