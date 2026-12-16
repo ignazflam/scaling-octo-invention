@@ -55,3 +55,44 @@ corruption_apply_underwear = {
 		days = 180
 	}
 }
+
+
+# Pick a random adult courtier for a corruption scene.
+# The pitch scheme targets a COURTier (who owns no court of their own), so fall
+# back to the liege's court when this character has no courtiers of their own.
+corruption_pick_sex_partner = {
+	if = {
+		limit = { exists = liege }
+		liege = {
+			random_courtier = {
+				limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+				save_scope_as = sex_partner
+			}
+		}
+	}
+	else = {
+		random_courtier = {
+			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+			save_scope_as = sex_partner
+		}
+	}
+}
+
+# Pick a second, distinct courtier (the onlooker) the same liege-aware way.
+corruption_pick_second_courtier = {
+	if = {
+		limit = { exists = liege }
+		liege = {
+			random_courtier = {
+				limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+				save_scope_as = second_courtier
+			}
+		}
+	}
+	else = {
+		random_courtier = {
+			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+			save_scope_as = second_courtier
+		}
+	}
+}

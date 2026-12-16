@@ -132,6 +132,7 @@ corrpitch.0002 = {
 
 	immediate = {
 		save_scope_as = corruption_recipient
+		corruption_pick_second_courtier = yes
 	}
 
 	# Accept the drink — stage 1, skill check determines outcome
@@ -239,7 +240,7 @@ corrpitch.0003 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = root
+		character = scope:second_courtier
 		animation = conversation
 	}
 	override_background = {
@@ -253,6 +254,7 @@ corrpitch.0003 = {
 
 	immediate = {
 		save_scope_as = corruption_recipient
+		corruption_pick_second_courtier = yes
 	}
 
 	# Comply — stage 1, learning check can reduce escalation
@@ -384,7 +386,7 @@ corrpitch.0004 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = root
+		character = scope:sex_partner
 		animation = conversation
 	}
 	override_background = {
@@ -392,15 +394,13 @@ corrpitch.0004 = {
 	}
 
 	trigger = {
+		has_variable = corruption_stage
 		var:corruption_stage = 1
 		NOT = { has_character_flag = corruption_stage2_done }
 	}
 
 	immediate = {
-		random_courtier = {
-			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
-			save_scope_as = sex_partner
-		}
+		corruption_pick_sex_partner = yes
 		add_character_flag = corruption_stage2_done
 	}
 
@@ -454,7 +454,7 @@ corrpitch.0005 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = root
+		character = scope:sex_partner
 		animation = conversation
 	}
 	override_background = {
@@ -462,15 +462,13 @@ corrpitch.0005 = {
 	}
 
 	trigger = {
+		has_variable = corruption_stage
 		var:corruption_stage = 1
 		NOT = { has_character_flag = corruption_stage2_done }
 	}
 
 	immediate = {
-		random_courtier = {
-			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
-			save_scope_as = sex_partner
-		}
+		corruption_pick_sex_partner = yes
 		add_character_flag = corruption_stage2_done
 	}
 
@@ -524,7 +522,7 @@ corrpitch.0006 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = root
+		character = scope:sex_partner
 		animation = conversation
 	}
 	override_background = {
@@ -532,24 +530,14 @@ corrpitch.0006 = {
 	}
 
 	trigger = {
+		has_variable = corruption_stage
 		var:corruption_stage = 1
 		NOT = { has_character_flag = corruption_stage2_done }
 	}
 
 	immediate = {
-		random_courtier = {
-			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
-			save_scope_as = sex_partner
-		}
-		random_courtier = {
-			limit = {
-				is_alive = yes
-				is_adult = yes
-				NOT = { this = root }
-				NOT = { this = scope:sex_partner }
-			}
-			save_scope_as = second_courtier
-		}
+		corruption_pick_sex_partner = yes
+		corruption_pick_second_courtier = yes
 		add_character_flag = corruption_stage2_done
 	}
 
@@ -615,15 +603,13 @@ corrpitch.0007 = {
 	}
 
 	trigger = {
+		has_variable = corruption_stage
 		var:corruption_stage = 2
 		NOT = { has_character_flag = corruption_stage3_done }
 	}
 
 	immediate = {
-		random_courtier = {
-			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
-			save_scope_as = sex_partner
-		}
+		corruption_pick_sex_partner = yes
 		add_character_flag = corruption_stage3_done
 		set_variable = { name = corruption_stage value = 3 }
 		set_variable = { name = corruption_idle value = 0 }
@@ -696,15 +682,12 @@ corrpitch.0008 = {
 		character = root
 		animation = idle
 	}
-	right_portrait = {
-		character = root
-		animation = conversation
-	}
 	override_background = {
 		reference = corridor_night
 	}
 
 	trigger = {
+		has_variable = corruption_stage
 		var:corruption_stage = 3
 		NOT = { has_character_flag = corruption_aftermath_done }
 	}
