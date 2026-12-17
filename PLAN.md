@@ -1,4 +1,4 @@
-# Corruption Mod — Staged Plan
+﻿# Corruption Mod — Staged Plan
 
 ## Design decisions confirmed
 - An AI character may initiate the scheme whether landed/ruler or unlanded/non-ruler.
@@ -206,3 +206,26 @@ reveal event fires.
 - Startup checks do not prove autonomous AI initiation or the entire event chain; those require advancing a real save.
 - The `.0000` event ID in Court Whores is outside this mod and remains untouched.
 - CBO clothing/underwear application keys are unverified — check before Stage 4 coding.
+
+---
+
+## Current Implementation Status (updated Dec 17, 2026)
+
+### Hypnosis path (events 0015-0022)
+- [x] 8 events (2 per stage): 0015+0019 (S1), 0016+0020 (S2), 0017+0021 (S3), 0018+0022 (S4)
+- [x] Chaining: 0015→0019→0016→0020→0017→0021→0018→0022 via trigger_event
+- [x] Token engine: each option adds 2 `corruption_points`; scheme initializes to 1
+- [x] `corruption_recompute_stage` clamps 0-20 and derives stage from points
+- [x] Decay pulse: `corrpitch.0023` fires monthly via `corruption_decay_monthly`, subtracts 1 point, recomputes stage
+- [x] Random path selection: `0010` rolls 50/50 between `hypnosis_pitch_scheme` and `corruption_pitch_scheme`
+- [x] Localization for all events and options
+- [x] 0 errors in game test, static audit OK
+
+### Still to do (per plan)
+- [ ] H0: Remove drink path (0002, option 0001.a, loc keys)
+- [ ] H1 complete: Session driver (recurring cooldown interaction for player, monthly roll for AI)
+- [ ] H2-H5: Stage content per plan content spec (more events per stage, rewards, thresholds 1190/1191, 1290/1291, 1390/1391)
+- [ ] Repeat corruption: takeover, residual state, bonuses
+- [ ] Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
+- [ ] Exposure/discovery: suspicion threshold, scandal
+
