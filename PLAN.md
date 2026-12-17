@@ -221,11 +221,17 @@ reveal event fires.
 - [x] Localization for all events and options
 - [x] 0 errors in game test, static audit OK
 
+### Completed (Dec 17, 2026)
+- [x] H0: Removed drink path (0002 event, option 0001.a, localization keys)
+- [x] H1: Token engine (corruption_points 0-20, corruption_stage derived, clamp/recompute)
+- [x] H1: Session driver (0024 fires monthly via corruption_sessions_monthly on_action)
+- [x] H1: Decay pulse for hypnosis (0023 fires monthly, subtracts 1 point, recomputes stage)
+- [x] H1: Stage transition thresholds (0025 S1→S2, 0026 S2→S3, 0027 S3→S4)
+- [x] H1: Random path selection in 0010 (50/50 between corruption and hypnosis schemes)
+
 ### Still to do (per plan)
-- [ ] H0: Remove drink path (0002, option 0001.a, loc keys)
-- [ ] H1 complete: Session driver (recurring cooldown interaction for player, monthly roll for AI)
-- [ ] H2-H5: Stage content per plan content spec (more events per stage, rewards, thresholds 1190/1191, 1290/1291, 1390/1391)
+- [ ] H2-H5: Additional stage content per plan content spec (1103 Lost Minutes, 1104 Anchor Word, 1201-1204, 1301-1305, 1401+)
 - [ ] Repeat corruption: takeover, residual state, bonuses
 - [ ] Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
-- [ ] Exposure/discovery: suspicion threshold, scandal
+- [ ] Exposure: suspicion threshold, scandal
 
