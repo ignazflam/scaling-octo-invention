@@ -1246,3 +1246,107 @@ corrpitch.0029 = {
 	}
 }
 
+# ============================================================
+# HYPNOSIS PATH — Stage 2, Event 3 (0030) — A Touch That Lingers
+# ============================================================
+
+corrpitch.0030 = {
+	type = character_event
+	title = corrpitch.0030.t
+	desc = corrpitch.0030.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 2
+		NOT = { has_character_flag = hypnosis_stage2c_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		add_character_flag = hypnosis_stage2c_done
+	}
+	option = {
+		name = corrpitch.0030.a
+		ai_chance = { base = 0.4 }
+		change_variable = { name = corruption_points add = 2 }
+		add_character_modifier = {
+			modifier = corruption_scheme_escalation
+		}
+	}
+	option = {
+		name = corrpitch.0030.b
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = 1 }
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+	}
+	option = {
+		name = corrpitch.0030.c
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = -1 }
+	}
+}
+
+# ============================================================
+# HYPNOSIS PATH — Stage 2, Event 4 (0031) — The Wrong Name
+# ============================================================
+
+corrpitch.0031 = {
+	type = character_event
+	title = corrpitch.0031.t
+	desc = corrpitch.0031.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 2
+		NOT = { has_character_flag = hypnosis_stage2d_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		add_character_flag = hypnosis_stage2d_done
+	}
+	option = {
+		name = corrpitch.0031.a
+		ai_chance = { base = 0.4 }
+		change_variable = { name = corruption_points add = 2 }
+		add_character_modifier = {
+			modifier = corruption_scheme_suspicious
+		}
+	}
+	option = {
+		name = corrpitch.0031.b
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = 1 }
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+	}
+	option = {
+		name = corrpitch.0031.c
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = -1 }
+	}
+}
+

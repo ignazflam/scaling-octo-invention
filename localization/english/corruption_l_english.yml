@@ -237,3 +237,17 @@ corrpitch.0029.t: "Hypnosis Stage 1d — The Anchor Word"
 corrpitch.0029.desc: "A trigger word is planted, to be used in future sessions."
 corrpitch.0029.a: "Accept the trigger word"
 
+# Hypnosis Stage 2, Event 3 (0030) — A Touch That Lingers
+corrpitch.0030.t: "Hypnosis Stage 2c — A Touch That Lingers"
+corrpitch.0030.desc: "A non-penetrative touch leaves the target feeling unusually good."
+corrpitch.0030.a: "Allow the touch"
+corrpitch.0030.b: "Pull away"
+corrpitch.0030.c: "Stay still"
+
+# Hypnosis Stage 2, Event 4 (0031) — The Wrong Name
+corrpitch.0031.t: "Hypnosis Stage 2d — The Wrong Name"
+corrpitch.0031.desc: "The target blushes and slips, calling the initiator by a different name in public."
+corrpitch.0031.a: "Play along"
+corrpitch.0031.b: "Correct them"
+corrpitch.0031.c: "Hide your reaction"
+

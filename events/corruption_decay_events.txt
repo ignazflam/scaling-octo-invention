@@ -204,7 +204,19 @@ corrpitch.0024 = {
 				trigger_event = { id = corrpitch.0020 days = 1 }
 			}
 			else = {
-				trigger_event = { id = corrpitch.0017 days = 1 }
+				if = {
+					limit = { NOT = { has_character_flag = hypnosis_stage2c_done } }
+					trigger_event = { id = corrpitch.0030 days = 1 }
+					}
+					else = {
+						if = {
+							limit = { NOT = { has_character_flag = hypnosis_stage2d_done } }
+							trigger_event = { id = corrpitch.0031 days = 1 }
+							}
+							else = {
+								trigger_event = { id = corrpitch.0017 days = 1 }
+							}
+					}
 			}
 		}
 		else_if = {
