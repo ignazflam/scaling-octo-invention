@@ -1749,11 +1749,11 @@ corrpitch.0040 = {
 		NOT = { has_character_flag = scandal_fired }
 	}
 	left_portrait = {
-		character = scope:corruption_recipient
+		character = root
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:corruption_recipient
+		character = root
 		animation = conversation
 	}
 	override_background = {
@@ -1761,7 +1761,6 @@ corrpitch.0040 = {
 	}
 	immediate = {
 		add_character_flag = scandal_fired
-		set_variable = { name = corruption_initiator value = root }
 		# Reduce victim's stage by 1 (free partially)
 		if = {
 			limit = { var:corruption_stage = 4 }
@@ -1776,7 +1775,7 @@ corrpitch.0040 = {
 			set_variable = { name = corruption_stage value = 1 }
 		}
 		# Punish initiator: dread
-		scope:corruption_initiator = {
+		root = {
 			add_dread = 50
 			add_character_modifier = {
 				modifier = corruption_exposed
@@ -1787,7 +1786,7 @@ corrpitch.0040 = {
 		name = corrpitch.0040.a
 		ai_chance = { base = 1 }
 		# Expose: more punishment
-		scope:corruption_initiator = {
+		root = {
 			add_dread = 50
 			add_character_modifier = {
 				modifier = corruption_exposed
@@ -1799,7 +1798,7 @@ corrpitch.0040 = {
 		name = corrpitch.0040.b
 		ai_chance = { base = 1 }
 		# Bury: less punishment
-		scope:corruption_initiator = {
+		root = {
 			add_dread = 25
 		}
 	}

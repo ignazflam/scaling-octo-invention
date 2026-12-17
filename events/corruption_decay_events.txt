@@ -163,10 +163,10 @@ corrpitch.0024 = {
 			limit = { NOT = { has_character_flag = hyp_initiator_is_ai } }
 			add_character_flag = hyp_initiator_is_human
 		}
-		# Exposure: when suspicion exceeds threshold, fire scandal event 0040
+		# Exposure: when suspicion exceeds threshold, fire scandal event 0040 on the initiator
 		if = {
 			limit = { AND = { var:corruption_suspicion >= 5 } NOT = { has_character_flag = scandal_fired } }
-			trigger_event = { id = corrpitch.0040 days = 1 }
+			scope:corruption_initiator = { trigger_event = { id = corrpitch.0040 days = 1 } }
 		}
 		# Repeat corruption bonuses for new initiator (residual points >= 6)
 		if = {
