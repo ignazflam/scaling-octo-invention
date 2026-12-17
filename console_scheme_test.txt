@@ -1,0 +1,31 @@
+# Corruption Mod — Scheme Test Console Script
+# Run in CK3 console (open with ~) via:  run console_scheme_test.txt
+# 
+# NOTE: Starting the hypnosis scheme itself needs UI interaction
+#       (right-click a female courtier target > Schemes > start) because CK3 console
+#       has no direct "start scheme" command. This script handles the OBSERVE/VERIFY parts.
+#
+# Replace <INITIATOR_CHAR_ID> and <RECEIVER_CHAR_ID> with actual character IDs
+# (get them by observing a character and checking the console, or from the character sheet).
+
+# --- Step 1: Observe the initiator (the character who will start the scheme) ---
+observe <INITIATOR_CHAR_ID>
+
+# --- Step 2: (UI) Right-click the receiver target > Schemes > start hypnosis pitch ---
+#       The scheme's on_phase_completed will fire corrpitch.0015 on the receiver.
+
+# --- Step 3: Verify the scheme started on the receiver ---
+# Check the receiver has corruption variables set. To check a character's variables:
+# (Console doesn't have a direct "get variable" — use the character sheet or effect to inspect)
+# Alternatively, trigger the start event to verify the chain:
+event corrpitch.0015
+
+# --- Step 4: Switch to the receiver (victim) and verify victim-side events ---
+observe <RECEIVER_CHAR_ID>
+
+# --- Step 5: Verify the scheme state is consistent (points/stage shared) ---
+# Check error.log for corrpitch errors after stepping in game (advance time / let session driver fire)
+
+# --- Step 6: Let the session driver (0024) fire and verify events ---
+# Advance in-game time (e.g. wait a month) so 0024 fires and events trigger
+# Check error.log: should be 0 corruption errors, and events should fire

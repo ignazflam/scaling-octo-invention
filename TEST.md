@@ -97,6 +97,10 @@ observe <receiver_character_id>
 - To test the hypnosis scheme, start a new game with the mod OR load a save and start the scheme via console/UI.
 - The console history shows previous testing (`event corrpitch.0001`, `load_save Thunderrage_1230_01_07`).
 
+## Manual console script
+
+A ready-to-run console script is at `console_scheme_test.txt` — open the CK3 console (`~`) and run `run console_scheme_test.txt`. It handles the `observe`/verify steps; the scheme itself is started via UI (right-click target > Schemes > start) since CK3 console has no direct "start scheme" command.
+
 ## Automated advanced testing (computer_use)
 
 The advanced scheme tests (start scheme, switch receiver) require interacting with the game UI/console.
