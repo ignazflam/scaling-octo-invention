@@ -17,7 +17,8 @@
 # 6. Prints new error.log entries, filtered for corruption/mod errors
 #
 # Usage:
-#   ./ck3_test.sh                    # Main menu, wait 120s
+#   ./ck3_test.sh                    # Load most recent save (default), wait 120s
+#   ./ck3_test.sh --main-menu        # Main menu (no save), fast mod-loading check
 #   ./ck3_test.sh --save autosave    # Load autosave.ck3
 #   ./ck3_test.sh --save-last        # Load most recent save
 #
