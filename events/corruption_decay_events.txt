@@ -151,6 +151,28 @@ corrpitch.0024 = {
 	}
 	immediate = {
 		add_character_flag = session_this_month
+		# Fire threshold events on stage transition
+		if = {
+			limit = {
+				var:corruption_stage = 2
+				NOT = { has_character_flag = stage1_to_2_done }
+			}
+			trigger_event = { id = corrpitch.0025 days = 1 }
+		}
+		if = {
+			limit = {
+				var:corruption_stage = 3
+				NOT = { has_character_flag = stage2_to_3_done }
+			}
+			trigger_event = { id = corrpitch.0026 days = 1 }
+		}
+		if = {
+			limit = {
+				var:corruption_stage = 4
+				NOT = { has_character_flag = stage3_to_4_done }
+			}
+			trigger_event = { id = corrpitch.0027 days = 1 }
+		}
 		# Advance the chain based on current stage
 		if = {
 			limit = { var:corruption_stage = 1 }
@@ -190,6 +212,66 @@ corrpitch.0024 = {
 				trigger_event = { id = corrpitch.0022 days = 1 }
 			}
 		}
+	}
+}
+
+# Stage 1 -> 2 threshold (She Sleeps Deeper)
+corrpitch.0025 = {
+	type = character_event
+	title = corrpitch.0025.t
+	desc = corrpitch.0025.desc
+	hidden = yes
+	trigger = {
+		has_variable = corruption_stage
+		var:corruption_stage = 2
+		NOT = { has_character_flag = stage1_to_2_done }
+	}
+	immediate = {
+		add_character_flag = stage1_to_2_done
+	}
+	option = {
+		name = corrpitch.0025.a
+		ai_chance = { base = 1 }
+	}
+}
+
+# Stage 2 -> 3 threshold (The Door Ajar)
+corrpitch.0026 = {
+	type = character_event
+	title = corrpitch.0026.t
+	desc = corrpitch.0026.desc
+	hidden = yes
+	trigger = {
+		has_variable = corruption_stage
+		var:corruption_stage = 3
+		NOT = { has_character_flag = stage2_to_3_done }
+	}
+	immediate = {
+		add_character_flag = stage2_to_3_done
+	}
+	option = {
+		name = corrpitch.0026.a
+		ai_chance = { base = 1 }
+	}
+}
+
+# Stage 3 -> 4 threshold (The Last Door)
+corrpitch.0027 = {
+	type = character_event
+	title = corrpitch.0027.t
+	desc = corrpitch.0027.desc
+	hidden = yes
+	trigger = {
+		has_variable = corruption_stage
+		var:corruption_stage = 4
+		NOT = { has_character_flag = stage3_to_4_done }
+	}
+	immediate = {
+		add_character_flag = stage3_to_4_done
+	}
+	option = {
+		name = corrpitch.0027.a
+		ai_chance = { base = 1 }
 	}
 }
 
