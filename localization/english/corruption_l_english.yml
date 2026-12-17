@@ -19,12 +19,6 @@ corrpitch.0001.a: "Accept the drink from [actor.GetFirstName]"
 corrpitch.0001.b: "Listen to [second_courtier.GetFirstName]'s talk of hypnosis"
 corrpitch.0001.c: "Refuse both outright"
 
-# STAGE 1 - DRINK PATH
-corrpitch.0002.t: "The Drugged Drink"
-corrpitch.0002.desc: "[actor.GetFirstName] presses a cup into [corruption_recipient.GetFirstName]'s hands. The wine is sweet, but there's something else in it — a warmth spreading through her limbs, a fogging of her thoughts."
-corrpitch.0002.a: "Drink deeply"
-corrpitch.0002.b: "Sip politely, then set it aside"
-corrpitch.0002.c: "Push the cup away with a cold stare"
 
 # STAGE 1 - HYPNOSIS PATH
 corrpitch.0003.t: "A Voice in the Mind"
@@ -107,10 +101,6 @@ chaste_last_stand_desc: "A final, desperate stand against corruption. All stats 
 # ============================================================
 # SKILL CHECK FLAVOR
 # ============================================================
-corrpitch.0002.a.success: "[corruption_recipient.GetFirstName]'s learning serves her well — she detects the drug's influence early."
-corrpitch.0002.a.failure: "The drug takes hold before [corruption_recipient.GetFirstName] can react."
-corrpitch.0002.b.success: "[corruption_recipient.GetFirstName]'s intrigue sees through the ploy."
-corrpitch.0002.b.failure: "The polite refusal only amuses [actor.GetFirstName]."
 corrpitch.0003.a.success: "[corruption_recipient.GetFirstName]'s learning lets her maintain some awareness even under suggestion."
 corrpitch.0003.a.failure: "The suggestion takes root deep in [corruption_recipient.GetFirstName]'s mind."
 corrpitch.0003.b.success: "[corruption_recipient.GetFirstName]'s intrigue pierces the hypnotic veil."

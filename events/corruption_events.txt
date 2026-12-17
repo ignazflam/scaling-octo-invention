@@ -78,12 +78,6 @@ corrpitch.0001 = {
 	}
 
 	# Option A: the scheme participant's topic — the drugged drink (worse)
-	option = {
-		name = corrpitch.0001.a
-		trigger = { exists = scope:actor }
-		ai_chance = { base = 0.3 }
-		trigger_event = corrpitch.0002
-	}
 
 	# Option B: the second courtier's topic — hypnosis (milder)
 	option = {
@@ -108,127 +102,7 @@ corrpitch.0001 = {
 # STAGE 1 — first contact variants
 # ============================================================
 
-corrpitch.0002 = {
-	type = character_event
-	title = corrpitch.0002.t
-	desc = corrpitch.0002.desc
-	theme = intrigue
-	left_portrait = {
-		character = scope:corruption_recipient
-		animation = idle
-	}
-	right_portrait = {
-		character = scope:second_courtier
-		animation = conversation
-	}
-	override_background = {
-		reference = corridor_night
-	}
 
-	trigger = {
-		always = yes
-		NOT = { has_variable = corruption_stage }
-	}
-
-	immediate = {
-		save_scope_as = corruption_recipient
-		corruption_pick_second_courtier = yes
-	}
-
-	# Accept the drink — stage 1, skill check determines outcome
-	option = {
-		name = corrpitch.0002.a
-		ai_chance = { base = 0.4 }
-		set_variable = { name = corruption_stage value = 1 }
-		set_variable = { name = corruption_idle value = 0 }
-		add_character_modifier = {
-			modifier = corruption_relentless
-		}
-		add_character_modifier = {
-			modifier = chaste_refusal
-		}
-
-		random_list = {
-			30 = {
-				trigger = { learning >= 10 }
-				add_character_modifier = { modifier = corruption_scheme_settling }
-				add_character_modifier = { modifier = chaste_defiance }
-				trigger_event = { id = corrpitch.0004 days = 30 }
-			}
-			15 = {
-				trigger = { NOT = { learning >= 10 } }
-				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0004 days = 30 }
-			}
-			20 = {
-				trigger = { intrigue >= 8 }
-				add_character_modifier = { modifier = corruption_scheme_suspicious }
-				trigger_event = { id = corrpitch.0005 days = 30 }
-			}
-			15 = {
-				trigger = { NOT = { intrigue >= 8 } }
-				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0005 days = 30 }
-			}
-			20 = { trigger_event = { id = corrpitch.0006 days = 30 } }
-		}
-	}
-
-	# Refuse politely — stage 1, intrigue check can avoid progress
-	option = {
-		name = corrpitch.0002.b
-		ai_chance = { base = 0.4 }
-		set_variable = { name = corruption_stage value = 1 }
-		set_variable = { name = corruption_idle value = 0 }
-		add_character_modifier = {
-			modifier = corruption_relentless
-		}
-		add_character_modifier = {
-			modifier = chaste_defiance
-		}
-
-		random_list = {
-			30 = {
-				trigger = { intrigue >= 12 }
-				add_character_modifier = { modifier = corruption_scheme_suspicious }
-				trigger_event = { id = corrpitch.0004 days = 30 }
-			}
-			20 = {
-				trigger = { NOT = { intrigue >= 12 } }
-				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0004 days = 30 }
-			}
-			15 = {
-				trigger = { learning >= 10 }
-				add_character_modifier = { modifier = corruption_scheme_settling }
-				trigger_event = { id = corrpitch.0005 days = 30 }
-			}
-			15 = {
-				trigger = { NOT = { learning >= 10 } }
-				add_character_modifier = { modifier = corruption_scheme_escalation }
-				trigger_event = { id = corrpitch.0005 days = 30 }
-			}
-			20 = { trigger_event = { id = corrpitch.0006 days = 30 } }
-		}
-	}
-
-	# Dismiss — no stage yet, but the pitch was noticed; intrigue check can avoid suspicion
-	option = {
-		name = corrpitch.0002.c
-		ai_chance = { base = 0.2 }
-		set_variable = { name = corruption_idle value = 0 }
-		random_list = {
-			50 = {
-				trigger = { intrigue >= 8 }
-				add_character_modifier = { modifier = chaste_defiance }
-			}
-			50 = {
-				trigger = { NOT = { intrigue >= 8 } }
-				add_character_modifier = { modifier = chaste_refusal }
-			}
-		}
-	}
-}
 
 corrpitch.0003 = {
 	type = character_event
