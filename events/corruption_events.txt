@@ -1602,3 +1602,132 @@ corrpitch.0036 = {
 	}
 }
 
+# ============================================================
+# VICTIM-SIDE — Stage 2 (0037) — for AI initiator, Player victim
+# ============================================================
+
+corrpitch.0037 = {
+	type = character_event
+	title = corrpitch.0037.t
+	desc = corrpitch.0037.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 2
+		NOT = { has_character_flag = victim_side_2_done }
+		root = scope:corruption_recipient
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:ai_initiator
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		scope:owner = { save_scope_as = ai_initiator }
+		add_character_flag = victim_side_2_done
+	}
+	option = {
+		name = corrpitch.0037.a
+		ai_chance = { base = 0.5 }
+		change_variable = { name = corruption_points add = 2 }
+	}
+	option = {
+		name = corrpitch.0037.b
+		ai_chance = { base = 0.5 }
+		change_variable = { name = corruption_points add = 1 }
+	}
+}
+
+# ============================================================
+# VICTIM-SIDE — Stage 3 (0038) — for AI initiator, Player victim
+# ============================================================
+
+corrpitch.0038 = {
+	type = character_event
+	title = corrpitch.0038.t
+	desc = corrpitch.0038.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 3
+		NOT = { has_character_flag = victim_side_3_done }
+		root = scope:corruption_recipient
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:ai_initiator
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		scope:owner = { save_scope_as = ai_initiator }
+		add_character_flag = victim_side_3_done
+	}
+	option = {
+		name = corrpitch.0038.a
+		ai_chance = { base = 0.5 }
+		change_variable = { name = corruption_points add = 2 }
+	}
+	option = {
+		name = corrpitch.0038.b
+		ai_chance = { base = 0.5 }
+		change_variable = { name = corruption_points add = 1 }
+	}
+}
+
+# ============================================================
+# VICTIM-SIDE — Stage 4 (0039) — for AI initiator, Player victim
+# ============================================================
+
+corrpitch.0039 = {
+	type = character_event
+	title = corrpitch.0039.t
+	desc = corrpitch.0039.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 4
+		NOT = { has_character_flag = victim_side_4_done }
+		root = scope:corruption_recipient
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:ai_initiator
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		scope:owner = { save_scope_as = ai_initiator }
+		add_character_flag = victim_side_4_done
+	}
+	option = {
+		name = corrpitch.0039.a
+		ai_chance = { base = 0.5 }
+		change_variable = { name = corruption_points add = 2 }
+	}
+	option = {
+		name = corrpitch.0039.b
+		ai_chance = { base = 0.5 }
+		change_variable = { name = corruption_points add = 1 }
+	}
+}
+

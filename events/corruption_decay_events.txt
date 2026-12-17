@@ -218,6 +218,16 @@ corrpitch.0024 = {
 		}
 		else_if = {
 			limit = { var:corruption_stage = 2 }
+			# Perspective: if AI initiator and Player victim, fire victim-side 0037
+			if = {
+				limit = {
+					NOT = { has_character_flag = victim_side_2_done }
+					scope:corruption_initiator = { is_ai = yes }
+					root = scope:corruption_recipient
+				}
+				trigger_event = { id = corrpitch.0037 days = 1 }
+			}
+			# Initiator-side: fire 0020 (2b), 0030 (2c), 0031 (2d), or 0017 (stage 3)
 			if = {
 				limit = { NOT = { has_character_flag = hypnosis_stage2b_done } }
 				trigger_event = { id = corrpitch.0020 days = 1 }
@@ -240,6 +250,16 @@ corrpitch.0024 = {
 		}
 		else_if = {
 			limit = { var:corruption_stage = 3 }
+			# Perspective: if AI initiator and Player victim, fire victim-side 0038
+			if = {
+				limit = {
+					NOT = { has_character_flag = victim_side_3_done }
+					scope:corruption_initiator = { is_ai = yes }
+					root = scope:corruption_recipient
+				}
+				trigger_event = { id = corrpitch.0038 days = 1 }
+			}
+			# Initiator-side: fire 0021 (3b), 0032 (3c), 0033 (3d), or 0018 (stage 4)
 			if = {
 				limit = { NOT = { has_character_flag = hypnosis_stage3b_done } }
 				trigger_event = { id = corrpitch.0021 days = 1 }
@@ -250,6 +270,16 @@ corrpitch.0024 = {
 		}
 		else_if = {
 			limit = { var:corruption_stage = 4 }
+			# Perspective: if AI initiator and Player victim, fire victim-side 0039
+			if = {
+				limit = {
+					NOT = { has_character_flag = victim_side_4_done }
+					scope:corruption_initiator = { is_ai = yes }
+					root = scope:corruption_recipient
+				}
+				trigger_event = { id = corrpitch.0039 days = 1 }
+			}
+			# Initiator-side: fire 0022 (4b), 0034 (4c), 0035 (4d), or 0016 (stage 2)
 			if = {
 				limit = { NOT = { has_character_flag = hypnosis_stage4b_done } }
 				trigger_event = { id = corrpitch.0022 days = 1 }

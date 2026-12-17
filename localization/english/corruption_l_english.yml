@@ -283,3 +283,19 @@ corrpitch.0036.desc: "You hear a voice you cannot identify, speaking words that 
 corrpitch.0036.a: "Fight the voice"
 corrpitch.0036.b: "Give in to the voice"
 
+# Victim-side Stages 2-4 (0037-0039) — AI initiator, Player victim
+corrpitch.0037.t: "The Second Lock"
+corrpitch.0037.desc: "The voice has learned your name. You feel your resistance thinning."
+corrpitch.0037.a: "Hold the line"
+corrpitch.0037.b: "Give ground"
+
+corrpitch.0038.t: "The Third Lock"
+corrpitch.0038.desc: "You cannot tell anymore which thoughts are yours."
+corrpitch.0038.a: "Search for yourself"
+corrpitch.0038.b: "Surrender to the voice"
+
+corrpitch.0039.t: "The Final Lock"
+corrpitch.0039.desc: "The last door. You can still choose."
+corrpitch.0039.a: "Choose yourself"
+corrpitch.0039.b: "Choose the voice"
+
