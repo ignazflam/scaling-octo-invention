@@ -13,7 +13,7 @@ corruption_decay_yearly = {
 }
 
 corruption_decay_monthly = {
-	events = { corrpitch.0012 }
+	events = { corrpitch.0012 corrpitch.0023 }
 }
 
 corruption_pitch_start_yearly = {

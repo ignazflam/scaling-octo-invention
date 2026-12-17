@@ -214,3 +214,7 @@ corrpitch.0022.desc: "Full control is established; the target is now mind-contro
 corrpitch.0022.a: "Embrace the control"
 corrpitch.0022.b: "Maintain the control"
 
+# Hypnosis path decay (0023)
+corrpitch.0023.t: "Hypnosis Decay"
+corrpitch.0023.desc: "Time without sessions slowly erodes the hypnotic influence."
+

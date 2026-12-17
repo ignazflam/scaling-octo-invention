@@ -91,3 +91,48 @@ corrpitch.0012 = {
 		}
 	}
 }
+
+# Hypnosis path decay: subtract 1 point after ~3 idle months
+# No floor; stage 4 control lost when points drop below 16
+corrpitch.0023 = {
+	type = character_event
+	title = corrpitch.0023.t
+	desc = corrpitch.0023.desc
+	hidden = yes
+	trigger = {
+		has_variable = corruption_points
+		var:corruption_points > 0
+		NOT = { any_scheme = { scheme_type = hypnosis_pitch_scheme } }
+	}
+	immediate = {
+		change_variable = { name = corruption_points add = -1 }
+		if = {
+			limit = { var:corruption_points > 20 }
+			set_variable = { name = corruption_points value = 20 }
+		}
+		if = {
+			limit = { var:corruption_points < 0 }
+			set_variable = { name = corruption_points value = 0 }
+		}
+		if = {
+			limit = { var:corruption_points >= 16 }
+			set_variable = { name = corruption_stage value = 4 }
+		}
+		else_if = {
+			limit = { var:corruption_points >= 11 }
+			set_variable = { name = corruption_stage value = 3 }
+		}
+		else_if = {
+			limit = { var:corruption_points >= 6 }
+			set_variable = { name = corruption_stage value = 2 }
+		}
+		else_if = {
+			limit = { var:corruption_points >= 1 }
+			set_variable = { name = corruption_stage value = 1 }
+		}
+		else = {
+			set_variable = { name = corruption_stage value = 0 }
+		}
+	}
+}
+
