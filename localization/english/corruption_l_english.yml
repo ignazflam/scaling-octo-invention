@@ -212,3 +212,28 @@ corrpitch.0023.desc: "Time without sessions slowly erodes the hypnotic influence
 corrpitch.0024.t: "Hypnosis Session"
 corrpitch.0024.desc: "A session of hypnosis advances the target's stage."
 
+# Stage transition thresholds
+corrpitch.0025.t: "She Sleeps Deeper"
+corrpitch.0025.desc: "The target enters a deeper trance without resistance."
+corrpitch.0026.t: "The Door Ajar"
+corrpitch.0026.desc: "The target asks for the next session, her desire now clear."
+corrpitch.0027.t: "The Last Door"
+corrpitch.0027.desc: "The deepest session yet — the master is installed."
+
+# Threshold event options
+corrpitch.0025.a: "Continue deeper"
+corrpitch.0026.a: "Continue deeper"
+corrpitch.0027.a: "Continue deeper"
+
+# Hypnosis Stage 1, Event 3 (0028) — Lost Minutes
+corrpitch.0028.t: "Hypnosis Stage 1c — Lost Minutes"
+corrpitch.0028.desc: "The target notices missing time and questions what happened."
+corrpitch.0028.a: "Dismiss the concern"
+corrpitch.0028.b: "Ask what happened"
+corrpitch.0028.c: "Avoid the topic"
+
+# Hypnosis Stage 1, Event 4 (0029) — The Anchor Word
+corrpitch.0029.t: "Hypnosis Stage 1d — The Anchor Word"
+corrpitch.0029.desc: "A trigger word is planted, to be used in future sessions."
+corrpitch.0029.a: "Accept the trigger word"
+

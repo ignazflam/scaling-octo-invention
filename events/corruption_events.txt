@@ -1157,3 +1157,92 @@ corrpitch.0022 = {
 	}
 }
 
+# ============================================================
+# HYPNOSIS PATH — Stage 1, Event 3 (0028) — Lost Minutes
+# ============================================================
+
+corrpitch.0028 = {
+	type = character_event
+	title = corrpitch.0028.t
+	desc = corrpitch.0028.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 1
+		NOT = { has_character_flag = hypnosis_stage1c_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		add_character_flag = hypnosis_stage1c_done
+	}
+	option = {
+		name = corrpitch.0028.a
+		ai_chance = { base = 0.4 }
+		change_variable = { name = corruption_points add = 2 }
+		add_character_modifier = {
+			modifier = corruption_scheme_escalation
+		}
+	}
+	option = {
+		name = corrpitch.0028.b
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = 1 }
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+	}
+	option = {
+		name = corrpitch.0028.c
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = -1 }
+	}
+}
+
+# ============================================================
+# HYPNOSIS PATH — Stage 1, Event 4 (0029) — The Anchor Word
+# ============================================================
+
+corrpitch.0029 = {
+	type = character_event
+	title = corrpitch.0029.t
+	desc = corrpitch.0029.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 1
+		NOT = { has_character_flag = hypnosis_stage1d_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		add_character_flag = hypnosis_stage1d_done
+		add_character_flag = hyp_anchor
+	}
+	option = {
+		name = corrpitch.0029.a
+		ai_chance = { base = 1 }
+		change_variable = { name = corruption_points add = 2 }
+	}
+}
+
