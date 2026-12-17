@@ -1,0 +1,101 @@
+﻿# ============================================================
+# CORRUPTION TOKEN ENGINE (H1)
+# Clamp points 0-20, recompute stage from points
+# Stage: 1-5=S1, 6-10=S2, 11-15=S3, 16-20=S4, 0=none
+# ============================================================
+
+# Add 1 point and clamp/recompute
+corruption_add_point = {
+	change_variable = { name = corruption_points add = 1 }
+	if = {
+		limit = { var:corruption_points > 20 }
+		set_variable = { name = corruption_points value = 20 }
+	}
+	if = {
+		limit = { var:corruption_points < 0 }
+		set_variable = { name = corruption_points value = 0 }
+	}
+	if = {
+		limit = { var:corruption_points >= 16 }
+		set_variable = { name = corruption_stage value = 4 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 11 }
+		set_variable = { name = corruption_stage value = 3 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 6 }
+		set_variable = { name = corruption_stage value = 2 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 1 }
+		set_variable = { name = corruption_stage value = 1 }
+	}
+	else = {
+		set_variable = { name = corruption_stage value = 0 }
+	}
+}
+
+# Add 2 points and clamp/recompute
+corruption_add_two_points = {
+	change_variable = { name = corruption_points add = 2 }
+	if = {
+		limit = { var:corruption_points > 20 }
+		set_variable = { name = corruption_points value = 20 }
+	}
+	if = {
+		limit = { var:corruption_points < 0 }
+		set_variable = { name = corruption_points value = 0 }
+	}
+	if = {
+		limit = { var:corruption_points >= 16 }
+		set_variable = { name = corruption_stage value = 4 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 11 }
+		set_variable = { name = corruption_stage value = 3 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 6 }
+		set_variable = { name = corruption_stage value = 2 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 1 }
+		set_variable = { name = corruption_stage value = 1 }
+	}
+	else = {
+		set_variable = { name = corruption_stage value = 0 }
+	}
+}
+
+# Subtract 1 point and clamp/recompute
+corruption_subtract_point = {
+	change_variable = { name = corruption_points add = -1 }
+	if = {
+		limit = { var:corruption_points > 20 }
+		set_variable = { name = corruption_points value = 20 }
+	}
+	if = {
+		limit = { var:corruption_points < 0 }
+		set_variable = { name = corruption_points value = 0 }
+	}
+	if = {
+		limit = { var:corruption_points >= 16 }
+		set_variable = { name = corruption_stage value = 4 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 11 }
+		set_variable = { name = corruption_stage value = 3 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 6 }
+		set_variable = { name = corruption_stage value = 2 }
+	}
+	else_if = {
+		limit = { var:corruption_points >= 1 }
+		set_variable = { name = corruption_stage value = 1 }
+	}
+	else = {
+		set_variable = { name = corruption_stage value = 0 }
+	}
+}
