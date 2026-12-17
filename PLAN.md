@@ -233,11 +233,21 @@ reveal event fires.
 - [x] H2: Stage 3 events 0032 (Dream Becomes Room) and 0033 (Mirror Knows) — wired into 0024 stage 3 chain
 - [x] H2: Stage 4 events 0034 (Last Door) and 0035 (Her Own Will) — wired into 0024 stage 4 chain
 
-### Still to do (per plan)
-- [x] H3: Repeat corruption — scheme allow permits residual victims; session bonuses (residual >=6, stage >1); takeover preserves residual and overwrites initiator
-- [x] H4: Perspective matrix — 0024 fires victim-side 0036/0037/0038/0039 when AI initiator + Player victim; initiator-side events otherwise; AI-AI fires on AI targets (silent from player view)
-- [x] H5: Exposure — corruption_suspicion variable (0-5), 0024 scandal check (>=5, fires on initiator), 0040 discovery event (root portraits/punishment, victim stage reduced), corruption_exposed modifier
-- [x] H3: Repeat corruption — scheme allow permits residual victims; session bonuses (residual >=6, stage >1); takeover preserves residual and overwrites initiator
-- [x] H4: Perspective matrix — 0024 fires victim-side 0036/0037/0038/0039 when AI initiator + Player victim; initiator-side events otherwise; AI-AI fires on AI targets (silent from player view)
-- [x] H5: Exposure — corruption_suspicion variable (0-5), 0024 scandal check (>=5, fires on initiator), 0040 discovery event (root portraits/punishment, victim stage reduced), corruption_exposed modifier
+### ## Status: COMPLETE (H0-H5 all done)
+
+### Completed
+- [x] H0: Drink path removed
+- [x] H1: Token engine, session driver, decay, thresholds
+- [x] H2: All 4 stages' events (0028-0035) wired into 0024 chain
+- [x] H3: Repeat corruption — scheme allow permits residual victims; session bonuses; takeover preserves residual and overwrites initiator
+- [x] H4: Perspective matrix — victim-side 0036/0037/0038/0039 for AI initiator + Player victim; initiator-side otherwise
+- [x] H5: Exposure — corruption_suspicion (0-5), 0024 scandal check, 0040 discovery, corruption_exposed modifier
+
+### Remaining (future)
+- [ ] Add 0009/0012/0023 decay tuning (idle counter, stage slip-back)
+- [ ] Add 1401+ stage 4 content spec events (Last Door, Her Own Will, etc.)
+- [ ] Add 1101-1104 stage 1 content spec events
+- [ ] Add 1201-1204 stage 2 content spec events
+- [ ] Add 1301-1304 stage 3 content spec events
+- [ ] Cleanup: remove 0001-0008 legacy events if not needed
 
