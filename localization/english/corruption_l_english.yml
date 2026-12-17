@@ -251,3 +251,17 @@ corrpitch.0031.a: "Play along"
 corrpitch.0031.b: "Correct them"
 corrpitch.0031.c: "Hide your reaction"
 
+# Hypnosis Stage 3, Event 1 (0032) — The Dream Becomes a Room
+corrpitch.0032.t: "Hypnosis Stage 3c — The Dream Becomes a Room"
+corrpitch.0032.desc: "The target describes a dream that feels more real than her waking life."
+corrpitch.0032.a: "Ask about the dream"
+corrpitch.0032.b: "Stay silent"
+corrpitch.0032.c: "Change the subject"
+
+# Hypnosis Stage 3, Event 2 (0033) — What the Mirror Knows
+corrpitch.0033.t: "Hypnosis Stage 3d — What the Mirror Knows"
+corrpitch.0033.desc: "The target looks in a mirror and does not recognize herself."
+corrpitch.0033.a: "Play along"
+corrpitch.0033.b: "Calm her"
+corrpitch.0033.c: "Leave the room"
+

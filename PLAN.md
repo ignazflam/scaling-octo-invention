@@ -228,10 +228,13 @@ reveal event fires.
 - [x] H1: Decay pulse for hypnosis (0023 fires monthly, subtracts 1 point, recomputes stage)
 - [x] H1: Stage transition thresholds (0025 S1→S2, 0026 S2→S3, 0027 S3→S4)
 - [x] H1: Random path selection in 0010 (50/50 between corruption and hypnosis schemes)
+- [x] H2: Stage 1 events 0028 (Lost Minutes) and 0029 (Anchor Word) — wired into 0024 stage 1 chain
+- [x] H2: Stage 2 events 0030 (A Touch That Lingers) and 0031 (The Wrong Name) — wired into 0024 stage 2 chain
 
 ### Still to do (per plan)
-- [ ] H2-H5: Additional stage content per plan content spec (1103 Lost Minutes, 1104 Anchor Word, 1201-1204, 1301-1305, 1401+)
-- [ ] Repeat corruption: takeover, residual state, bonuses
-- [ ] Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
-- [ ] Exposure: suspicion threshold, scandal
+- [ ] H2: Stage 3 events 1301-1305 (wired into 0024 stage 3 chain)
+- [ ] H2: Stage 4 events 1401+ (wired into 0024 stage 4 chain)
+- [ ] H3: Repeat corruption: takeover, residual state, bonuses
+- [ ] H4: Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
+- [ ] H5: Exposure: suspicion threshold, scandal
 

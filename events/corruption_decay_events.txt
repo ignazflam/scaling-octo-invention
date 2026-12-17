@@ -236,10 +236,26 @@ corrpitch.0024 = {
 				trigger_event = { id = corrpitch.0022 days = 1 }
 			}
 		}
+		# Stage 3 additional events (0032, 0033)
+		if = {
+			limit = {
+				var:corruption_stage = 3
+				NOT = { has_character_flag = hypnosis_stage3c_done }
+			}
+			trigger_event = { id = corrpitch.0032 days = 1 }
+		}
+		if = {
+			limit = {
+				var:corruption_stage = 3
+				NOT = { has_character_flag = hypnosis_stage3d_done }
+			}
+			trigger_event = { id = corrpitch.0033 days = 1 }
+		}
 	}
 }
 
 # Stage 1 -> 2 threshold (She Sleeps Deeper)
+
 corrpitch.0025 = {
 	type = character_event
 	title = corrpitch.0025.t

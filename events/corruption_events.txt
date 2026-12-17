@@ -1350,3 +1350,107 @@ corrpitch.0031 = {
 	}
 }
 
+# ============================================================
+# HYPNOSIS PATH — Stage 3, Event 1 (0032) — The Dream Becomes a Room
+# ============================================================
+
+corrpitch.0032 = {
+	type = character_event
+	title = corrpitch.0032.t
+	desc = corrpitch.0032.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 3
+		NOT = { has_character_flag = hypnosis_stage3c_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		add_character_flag = hypnosis_stage3c_done
+	}
+	option = {
+		name = corrpitch.0032.a
+		ai_chance = { base = 0.4 }
+		change_variable = { name = corruption_points add = 2 }
+		add_character_modifier = {
+			modifier = corruption_scheme_escalation
+		}
+	}
+	option = {
+		name = corrpitch.0032.b
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = 1 }
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+	}
+	option = {
+		name = corrpitch.0032.c
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = -1 }
+	}
+}
+
+# ============================================================
+# HYPNOSIS PATH — Stage 3, Event 2 (0033) — What the Mirror Knows
+# ============================================================
+
+corrpitch.0033 = {
+	type = character_event
+	title = corrpitch.0033.t
+	desc = corrpitch.0033.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 3
+		NOT = { has_character_flag = hypnosis_stage3d_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		add_character_flag = hypnosis_stage3d_done
+	}
+	option = {
+		name = corrpitch.0033.a
+		ai_chance = { base = 0.4 }
+		change_variable = { name = corruption_points add = 2 }
+		add_character_modifier = {
+			modifier = corruption_scheme_suspicious
+		}
+	}
+	option = {
+		name = corrpitch.0033.b
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = 1 }
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+	}
+	option = {
+		name = corrpitch.0033.c
+		ai_chance = { base = 0.3 }
+		change_variable = { name = corruption_points add = -1 }
+	}
+}
+
