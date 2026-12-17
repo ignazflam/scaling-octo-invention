@@ -112,3 +112,41 @@ Each `computer_use` input action requires user approval.
 - Error log: `~/Documents/Paradox Interactive/Crusader Kings III/logs/error.log`
 - Console history: `~/Documents/Paradox Interactive/Crusader Kings III/console_history.txt`
 - Test backups (continue_game.json): `~/Documents/Paradox Interactive/Crusader Kings III/test_backups/`
+
+---
+
+## Advanced scheme test — MANUAL procedure (console automation limitation)
+
+**Status:** The basic test is automated and green (most recent save `autosave.ck3`, 0 corruption errors).
+The advanced scheme test (initiator/receiver) is prepared below as a manual procedure, because the
+automated console drive hit a tooling limit: `computer_use` can type keystrokes but cannot send the
+tilde KEYDOWN that opens the CK3 console (the `key` action rejects `grave`/`backquote`/`~` as invalid
+key names; `type_text` sends text, not the hotkey), the console closes after reloads and type-text does
+not reopen it, and console commands/events are not captured live in game.log/debug.log/error.log
+(only console_history.txt, which flushes on exit). There are no vision credits to read the screen.
+
+### Manual steps (you open the console with `~` while the game window is focused)
+
+1. **Get character IDs** — note the character ID of the scheme initiator and the receiver
+   (from the character sheet / console `observe <id>` output, or the save's character list).
+2. **Start the scheme** on the initiator targeting the receiver:
+   - Right-click the receiver > **Schemes** > start the hypnosis/pitch scheme.
+   - OR, if a console command exists in your build, fire the start event.
+3. **Verify initiator events** (as the initiator):
+   ```
+   observe <INITIATOR_CHAR_ID>
+   ```
+   Check the scheme is active and corruption variables (`corruption_points`/`corruption_stage`)
+   are set consistently. Advance a game day/month so the session driver (0024) fires.
+4. **Verify receiver events** (switch to the receiver):
+   ```
+   observe <RECEIVER_CHAR_ID>
+   ```
+   Confirm the victim-side events fired (0015/0019 chain) and the receiver's corruption state
+   is consistent with the initiator's.
+5. **Check for errors** — after the run, `save`/`exit` flushes `console_history.txt`; read it there,
+   and check `logs/error.log` for `corrpitch`/corruption errors (should be 0).
+
+`console_scheme_test.txt` contains the observe/verify commands. The automated `ck3_test.sh` covers
+load-save only; the scheme initiator/receiver scenarios are the manual procedures above (or can be
+automated once console input/verification is available).
