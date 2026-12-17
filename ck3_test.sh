@@ -1,82 +1,153 @@
 #!/bin/bash
-# CK3 Mod Test Script
-# Launches CK3 with -debug_mode, waits for it to load, then kills it.
-# Checks error.log for corruption-related errors.
+# CK3 Mod Test Script — Improved
+#
+# Modes:
+#   ./ck3_test.sh                    # Load most recent save (default)
+#   ./ck3_test.sh --main-menu        # Main menu (no save), fast mod-loading check
+#   ./ck3_test.sh 120                # Same, custom timeout
+#   ./ck3_test.sh --save <name>      # Load a specific save (e.g. --save "autosave.ck3")
+#   ./ck3_test.sh --save-last        # Load the most recent save
+#
+# What it does:
+# 1. Backs up continue_game.json (so the game doesn't auto-load an old save with a different modlist)
+# 2. In --save mode: points continue_game.json at the chosen save
+# 3. Launches CK3 with -debug_mode
+# 4. Waits for mod loading (error.log stabilizes or main menu reached)
+# 5. Kills the game
+# 6. Prints new error.log entries, filtered for corruption/mod errors
 #
 # Usage:
-#   ./ck3_test.sh                    # Launch, wait 60s, kill, check log
-#   ./ck3_test.sh 120                # Launch, wait 120s, kill, check log
+#   ./ck3_test.sh                    # Main menu, wait 120s
+#   ./ck3_test.sh --save autosave    # Load autosave.ck3
+#   ./ck3_test.sh --save-last        # Load most recent save
 #
-# The script:
-# 1. Records the current error.log size
-# 2. Kills any existing CK3 process
-# 3. Launches CK3 with -debug_mode
-# 4. Waits for the error.log to be written, then waits for it to stop growing
-# 5. Kills the game
-# 6. Prints the new error.log entries
+# Note: continue_game.json is backed up to test_backups/ and restored after the test
+#       (unless you pass --keep-continue-off).
 
 GAME_DIR="$HOME/Library/Application Support/Steam/steamapps/common/Crusader Kings III"
 GAME_EXE="$GAME_DIR/binaries/ck3.app/Contents/MacOS/ck3"
-LOG_DIR="$HOME/Documents/Paradox Interactive/Crusader Kings III/logs"
+CK3_DOCS="$HOME/Documents/Paradox Interactive/Crusader Kings III"
+LOG_DIR="$CK3_DOCS/logs"
 ERROR_LOG="$LOG_DIR/error.log"
+SAVE_DIR="$CK3_DOCS/save games"
+CONTINUE_JSON="$CK3_DOCS/continue_game.json"
+LAST_SAVE="$CK3_DOCS/last_save.ck3"
+BACKUP_DIR="$CK3_DOCS/test_backups"
 
-# Timeout in seconds (default: 120)
-TIMEOUT="${1:-120}"
-# Quiet period: how long the error.log must stop growing before we consider loading done
-QUIET_PERIOD="${2:-10}"
+# Parse args
+# Positional: $1=TIMEOUT (default 120), $2=QUIET_PERIOD (default 10)
+# Named: --save <name> | --save-last | --keep-continue-off | --timeout=N | --quiet=N
+TIMEOUT=120
+QUIET_PERIOD=10
+SAVE_MODE="last"   # none (main menu) | last (most recent) | <filename>
+KEEP_CONTINUE_OFF=false
+
+# Handle positional args first (backward compatible)
+if [ -n "$1" ]; then TIMEOUT="$1"; fi
+if [ -n "$2" ]; then QUIET_PERIOD="$2"; fi
+
+# Handle named args
+for arg in "$@"; do
+    case "$arg" in
+        --save) SAVE_MODE="next" ;;
+        --save-last) SAVE_MODE="last" ;;
+        --keep-continue-off) KEEP_CONTINUE_OFF=true ;;
+        --timeout=*) TIMEOUT="${arg#*=}" ;;
+        --quiet=*) QUIET_PERIOD="${arg#*=}" ;;
+        --save=*) SAVE_MODE="${arg#*=}" ;;
+    esac
+done
+
+mkdir -p "$BACKUP_DIR"
 
 echo "=========================================="
-echo "CK3 Mod Test Script"
+echo "CK3 Mod Test Script (improved)"
 echo "=========================================="
-echo "Game:      $GAME_EXE"
-echo "Error log: $ERROR_LOG"
+echo "Mode:      $([ "$SAVE_MODE" = "none" ] && echo "main menu (no save)" || echo "save: $SAVE_MODE")"
 echo "Timeout:   ${TIMEOUT}s"
 echo "Quiet:     ${QUIET_PERIOD}s"
 echo ""
 
-# Step 1: Record the current error.log size
-if [ -f "$ERROR_LOG" ]; then
-    LOG_SIZE_BEFORE=$(stat -f%z "$ERROR_LOG" 2>/dev/null || echo 0)
-    LOG_MTIME_BEFORE=$(stat -f%m "$ERROR_LOG" 2>/dev/null || echo 0)
-else
-    LOG_SIZE_BEFORE=0
-    LOG_MTIME_BEFORE=0
+# Step 1: Back up continue_game.json
+if [ -f "$CONTINUE_JSON" ]; then
+    cp "$CONTINUE_JSON" "$BACKUP_DIR/continue_game.json.bak"
+    echo "Backed up continue_game.json -> $BACKUP_DIR/continue_game.json.bak"
 fi
-echo "Error log before: $LOG_SIZE_BEFORE bytes, mtime: $LOG_MTIME_BEFORE"
-echo ""
 
-# Step 2: Kill any existing CK3 process
-echo "=== Step 2: Killing existing CK3 processes ==="
+# Step 2: Set up the save (or remove auto-continue for main menu)
+if [ "$SAVE_MODE" = "none" ]; then
+    # Remove auto-continue so the game goes to main menu (fast, no old save)
+    rm -f "$CONTINUE_JSON"
+    echo "Removed continue_game.json (game will go to main menu)"
+elif [ "$SAVE_MODE" = "last" ]; then
+    # Find the most recent save
+    LATEST=$(ls -t "$SAVE_DIR"/*.ck3 2>/dev/null | head -1)
+    if [ -z "$LATEST" ]; then
+        echo "ERROR: No saves found in $SAVE_DIR"
+        exit 1
+    fi
+    cp "$LATEST" "$LAST_SAVE"
+    # Write continue_game.json pointing to the latest save
+    cat > "$CONTINUE_JSON" <<EOF
+{
+	"title":	"$(basename "$LATEST" .ck3)",
+	"desc":	"Test save",
+	"date":	"$(date '+%Y-%m-%d %H:%M:%S')",
+	"rawGameVersion":	"1.21.1.1"
+}
+EOF
+    echo "Pointed continue_game.json at most recent save: $(basename "$LATEST")"
+else
+    # Specific save filename
+    SAVE_FILE="$SAVE_DIR/$SAVE_MODE"
+    if [ ! -f "$SAVE_FILE" ]; then
+        # Try with .ck3 extension
+        SAVE_FILE="$SAVE_DIR/$SAVE_MODE.ck3"
+    fi
+    if [ ! -f "$SAVE_FILE" ]; then
+        echo "ERROR: Save not found: $SAVE_MODE (looked in $SAVE_DIR)"
+        ls "$SAVE_DIR"/*.ck3 2>/dev/null | head -20
+        exit 1
+    fi
+    cp "$SAVE_FILE" "$LAST_SAVE"
+    cat > "$CONTINUE_JSON" <<EOF
+{
+	"title":	"$(basename "$SAVE_FILE" .ck3)",
+	"desc":	"Test save",
+	"date":	"$(date '+%Y-%m-%d %H:%M:%S')",
+	"rawGameVersion":	"1.21.1.1"
+}
+EOF
+    echo "Pointed continue_game.json at save: $(basename "$SAVE_FILE")"
+fi
+
+# Step 3: Kill existing CK3
+echo ""
+echo "=== Killing existing CK3 ==="
 EXISTING_PIDS=$(pgrep -f "binaries/ck3" 2>/dev/null)
 if [ -n "$EXISTING_PIDS" ]; then
-    echo "  Found existing CK3 processes: $EXISTING_PIDS"
-    for PID in $EXISTING_PIDS; do
-        kill "$PID" 2>/dev/null
-        echo "  Killed $PID"
-    done
+    for PID in $EXISTING_PIDS; do kill "$PID" 2>/dev/null; done
     sleep 3
-else
-    echo "  No existing CK3 processes"
 fi
-echo ""
 
-# Step 3: Launch the game
-echo "=== Step 3: Launching CK3 with -debug_mode ==="
+# Step 4: Launch the game
+echo ""
+echo "=== Launching CK3 with -debug_mode ==="
 cd "$GAME_DIR"
 "$GAME_EXE" -gdpr-compliant -debug_mode &
 GAME_PID=$!
 echo "  Game PID: $GAME_PID"
-echo ""
 
-# Step 4: Wait for the game to load
-echo "=== Step 4: Waiting for game to load (timeout: ${TIMEOUT}s, quiet: ${QUIET_PERIOD}s) ==="
+# Step 5: Wait for loading (error.log grows then stabilizes)
+echo ""
+echo "=== Waiting for mod loading (timeout: ${TIMEOUT}s, quiet: ${QUIET_PERIOD}s) ==="
 ELAPSED=0
-LAST_SIZE=$LOG_SIZE_BEFORE
+LAST_SIZE=0
 QUIET_COUNT=0
 LOG_STARTED=false
+STABLE_AT=0
 
 while [ $ELAPSED -lt $TIMEOUT ]; do
-    # Check if the game process is still running
     if ! kill -0 "$GAME_PID" 2>/dev/null; then
         echo "  Game process exited at ${ELAPSED}s"
         break
@@ -88,16 +159,18 @@ while [ $ELAPSED -lt $TIMEOUT ]; do
         LOG_STARTED=true
     fi
 
-    if [ "$CURRENT_SIZE" != "$LAST_SIZE" ]; then
+    if [ "$CURRENT_SIZE" -ne "$LAST_SIZE" ]; then
         if [ "$LOG_STARTED" = true ]; then
-            echo "  Error log growing at ${ELAPSED}s: $CURRENT_SIZE bytes (last: $LAST_SIZE)"
+            echo "  ${ELAPSED}s: log growing ($CURRENT_SIZE bytes)"
         fi
         QUIET_COUNT=0
         LAST_SIZE=$CURRENT_SIZE
     else
         QUIET_COUNT=$((QUIET_COUNT + 1))
+        # Stable when log hasn't grown for QUIET_PERIOD seconds AND we've seen growth
         if [ "$LOG_STARTED" = true ] && [ $QUIET_COUNT -ge $((QUIET_PERIOD / 2)) ]; then
-            echo "  Error log stopped growing at ${ELAPSED}s: $CURRENT_SIZE bytes (${QUIET_COUNT} quiet checks)"
+            STABLE_AT=$ELAPSED
+            echo "  ${ELAPSED}s: log stable at $CURRENT_SIZE bytes (main menu / load complete)"
             break
         fi
     fi
@@ -109,54 +182,55 @@ done
 if [ $ELAPSED -ge $TIMEOUT ]; then
     echo "  Timeout reached at ${ELAPSED}s"
 fi
+
+# Step 6: Kill the game
 echo ""
-
-# Step 5: Kill the game
-echo "=== Step 5: Killing CK3 ==="
+echo "=== Killing CK3 ==="
 if kill -0 "$GAME_PID" 2>/dev/null; then
-    kill "$GAME_PID"
-    echo "  Sent SIGTERM to $GAME_PID"
-
-    # Wait for the game to exit
+    kill "$GAME_PID" 2>/dev/null
     WAIT_COUNT=0
     while kill -0 "$GAME_PID" 2>/dev/null && [ $WAIT_COUNT -lt 10 ]; do
         sleep 1
         WAIT_COUNT=$((WAIT_COUNT + 1))
     done
-
     if kill -0 "$GAME_PID" 2>/dev/null; then
-        echo "  Game still running, sending SIGKILL"
         kill -9 "$GAME_PID" 2>/dev/null
     fi
-    echo "  Game exited"
-else
-    echo "  Game already exited"
 fi
-
-# Give the game a moment to flush
 sleep 2
+
+# Step 7: Check the error log
 echo ""
-
-# Step 6: Check the error log
-echo "=== Step 6: Checking error.log ==="
+echo "=== Checking error.log ==="
 if [ -f "$ERROR_LOG" ]; then
-    LOG_SIZE_AFTER=$(stat -f%z "$ERROR_LOG" 2>/dev/null || echo 0)
-    LOG_MTIME_AFTER=$(stat -f%m "$ERROR_LOG" 2>/dev/null || echo 0)
-    echo "  Error log after: $LOG_SIZE_AFTER bytes, mtime: $LOG_MTIME_AFTER"
-
-    if [ "$LOG_MTIME_AFTER" != "$LOG_MTIME_BEFORE" ] || [ "$LOG_SIZE_AFTER" != "$LOG_SIZE_BEFORE" ]; then
-        echo ""
-        echo "  === Corruption-related errors ==="
-        # Filter for corruption-related errors
-        grep -i "corruption\|corrpitch\|pitch_scheme\|pitching\|scheme" "$ERROR_LOG" | tail -50
-        echo ""
-        echo "  === All new error.log entries (last 200 lines) ==="
-        tail -200 "$ERROR_LOG"
+    # Count corruption/hypnosis/mod errors specifically
+    CORR_ERRORS=$(grep -iE "corrpitch|corruption|hypnosis|pitch_scheme" "$ERROR_LOG" | grep -icE "error|orphan|not found|never set|never used" || echo 0)
+    echo ""
+    echo "=========================================="
+    echo "CORRUPTION/HYPNOTISM ERRORS: $CORR_ERRORS"
+    echo "=========================================="
+    if [ "$CORR_ERRORS" -gt 0 ]; then
+        echo "--- Corruption/hypnosis/mod errors (details) ---"
+        grep -iE "corrpitch|corruption|hypnosis|pitch_scheme" "$ERROR_LOG" | grep -iE "error|orphan|not found|never set|never used" | tail -40
     else
-        echo "  Error log was not updated"
+        echo "  No corruption/hypnosis/mod errors detected. PASS"
     fi
+    echo ""
+    echo "--- Recent error.log (last 30 lines) ---"
+    tail -30 "$ERROR_LOG"
 else
     echo "  Error log not found"
+    CORR_ERRORS=-1
+fi
+
+# Step 8: Restore continue_game.json (unless --keep-continue-off)
+if [ "$KEEP_CONTINUE_OFF" = false ] && [ -f "$BACKUP_DIR/continue_game.json.bak" ]; then
+    # Restore the original auto-continue
+    # But if we tested a save, leave it pointing at that save? The user may want their original.
+    # Default: restore original (main menu / their save)
+    mv "$BACKUP_DIR/continue_game.json.bak" "$CONTINUE_JSON"
+    echo ""
+    echo "Restored continue_game.json (original auto-continue)"
 fi
 
 echo ""
