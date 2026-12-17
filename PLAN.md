@@ -235,9 +235,9 @@ reveal event fires.
 
 ### Still to do (per plan)
 - [x] H3: Repeat corruption — scheme allow permits residual victims; session bonuses (residual >=6, stage >1); takeover preserves residual and overwrites initiator
-- [ ] H4: Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
+- [x] H4: Perspective matrix — 0024 fires victim-side 0036/0037/0038/0039 when AI initiator + Player victim; initiator-side events otherwise; AI-AI fires on AI targets (silent from player view)
 - [ ] H5: Exposure: suspicion threshold, scandal
 - [x] H3: Repeat corruption — scheme allow permits residual victims; session bonuses (residual >=6, stage >1); takeover preserves residual and overwrites initiator
-- [ ] H4: Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
+- [x] H4: Perspective matrix — 0024 fires victim-side 0036/0037/0038/0039 when AI initiator + Player victim; initiator-side events otherwise; AI-AI fires on AI targets (silent from player view)
 - [ ] H5: Exposure: suspicion threshold, scandal
 

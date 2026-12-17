@@ -36,3 +36,10 @@ chaste_last_stand = {
 corruption_clothing = {
 	# CBO revealing clothing portrait modifier
 }
+corruption_exposed = {
+	diplomacy = -3
+	prowess = -2
+	intrigue = -3
+	stress_gain_mult = 0.25
+}
+

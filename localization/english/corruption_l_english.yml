@@ -299,3 +299,9 @@ corrpitch.0039.desc: "The last door. You can still choose."
 corrpitch.0039.a: "Choose yourself"
 corrpitch.0039.b: "Choose the voice"
 
+# Exposure — Scandal (0040)
+corrpitch.0040.t: "Discovery"
+corrpitch.0040.desc: "Someone has noticed what was happening between you."
+corrpitch.0040.a: "Expose them"
+corrpitch.0040.b: "Bury it"
+

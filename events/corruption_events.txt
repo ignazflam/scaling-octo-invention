@@ -955,6 +955,7 @@ corrpitch.0019 = {
 			modifier = corruption_scheme_escalation
 		}
 		add_stress = 2
+		change_variable = { name = corruption_suspicion add = -1 }
 	
 			trigger_event = corrpitch.0016}
 	option = {
@@ -964,12 +965,14 @@ corrpitch.0019 = {
 			modifier = chaste_defiance
 		}
 		add_stress = 2
+		change_variable = { name = corruption_suspicion add = 2 }
 	
 			trigger_event = corrpitch.0016}
 	option = {
 		name = corrpitch.0019.c
 		ai_chance = { base = 0.3 }
 		add_stress = 2
+		change_variable = { name = corruption_suspicion add = 1 }
 	
 			trigger_event = corrpitch.0016}
 }
@@ -1728,6 +1731,76 @@ corrpitch.0039 = {
 		name = corrpitch.0039.b
 		ai_chance = { base = 0.5 }
 		change_variable = { name = corruption_points add = 1 }
+	}
+}
+
+# ============================================================
+# EXPOSURE — Scandal (0040)
+# ============================================================
+# Fires when corruption_suspicion >= 5. Punishes initiator, frees victim or reduces stage.
+
+corrpitch.0040 = {
+	type = character_event
+	title = corrpitch.0040.t
+	desc = corrpitch.0040.desc
+	theme = intrigue
+	trigger = {
+		has_character_flag = corruption_target
+		NOT = { has_character_flag = scandal_fired }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:corruption_initiator
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		add_character_flag = scandal_fired
+		# Reduce victim's stage by 1 (free partially)
+		if = {
+			limit = { var:corruption_stage = 4 }
+			set_variable = { name = corruption_stage value = 3 }
+		}
+		if = {
+			limit = { var:corruption_stage = 3 }
+			set_variable = { name = corruption_stage value = 2 }
+		}
+		if = {
+			limit = { var:corruption_stage = 2 }
+			set_variable = { name = corruption_stage value = 1 }
+		}
+		# Punish initiator: dread
+		scope:corruption_initiator = {
+			add_dread = 50
+			add_character_modifier = {
+				modifier = corruption_exposed
+			}
+		}
+	}
+	option = {
+		name = corrpitch.0040.a
+		ai_chance = { base = 1 }
+		# Expose: more punishment
+		scope:corruption_initiator = {
+			add_dread = 50
+			add_character_modifier = {
+				modifier = corruption_exposed
+			}
+		}
+		add_character_flag = corruption_target
+	}
+	option = {
+		name = corrpitch.0040.b
+		ai_chance = { base = 1 }
+		# Bury: less punishment
+		scope:corruption_initiator = {
+			add_dread = 25
+		}
 	}
 }
 

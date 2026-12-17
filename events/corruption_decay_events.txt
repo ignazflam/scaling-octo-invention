@@ -151,6 +151,15 @@ corrpitch.0024 = {
 	}
 	immediate = {
 		add_character_flag = session_this_month
+		if = {
+			limit = { NOT = { has_variable = corruption_suspicion } }
+			set_variable = { name = corruption_suspicion value = 0 }
+		}
+		# Exposure: when suspicion exceeds threshold, fire scandal event 0040
+		if = {
+			limit = { AND = { var:corruption_suspicion >= 5 } NOT = { has_character_flag = scandal_fired } }
+			trigger_event = { id = corrpitch.0040 days = 1 }
+		}
 		# Repeat corruption bonuses for new initiator (residual points >= 6)
 		if = {
 			limit = { var:corruption_points >= 6 }
