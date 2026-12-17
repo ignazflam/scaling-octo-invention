@@ -187,3 +187,30 @@ corrpitch.0018.desc: "The target embraces the courtesan lifestyle, permanently w
 corrpitch.0018.a: "Embrace the lifestyle"
 corrpitch.0018.b: "Maintain the lifestyle"
 
+# Hypnosis Path — Stage 1, Event 2 (0019)
+corrpitch.0019.t: "Hypnosis Stage 1b — The Pendulum"
+corrpitch.0019.desc: "A fixation object is placed before the target, deepening the trance."
+corrpitch.0019.a: "Focus on the pendulum"
+corrpitch.0019.b: "Watch it warily"
+corrpitch.0019.c: "Distract yourself"
+
+# Hypnosis Path — Stage 2, Event 2 (0020)
+corrpitch.0020.t: "Hypnosis Stage 2b — Restless Nights"
+corrpitch.0020.desc: "The target begins seeking out the initiator, craving the suggestions."
+corrpitch.0020.a: "Let them come to you"
+corrpitch.0020.b: "Resist the pull"
+corrpitch.0020.c: "Stay guarded"
+
+# Hypnosis Path — Stage 3, Event 2 (0021)
+corrpitch.0021.t: "Hypnosis Stage 3b — Deep Trance"
+corrpitch.0021.desc: "The deepest trance yet, with explicit suggestions of obedience and desire."
+corrpitch.0021.a: "Engage in the deepest trance"
+corrpitch.0021.b: "Give in to the suggestions"
+corrpitch.0021.c: "Follow the darker path"
+
+# Hypnosis Path — Stage 4, Event 2 (0022)
+corrpitch.0022.t: "Hypnosis Stage 4b — She Kneels"
+corrpitch.0022.desc: "Full control is established; the target is now mind-controlled."
+corrpitch.0022.a: "Embrace the control"
+corrpitch.0022.b: "Maintain the control"
+
