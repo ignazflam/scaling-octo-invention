@@ -52,8 +52,14 @@ hypnosis_pitch_scheme = {
 	on_phase_completed = {
 		scheme_owner = { save_scope_as = actor }
 		scheme_target_character = {
-			set_variable = { name = corruption_points value = 1 }
-			set_variable = { name = corruption_stage value = 1 }
+			# Set the new initiator (overwrites previous for takeover)
+			set_variable = { name = corruption_initiator value = scope:owner }
+			# First corruption: reset to stage 1. Repeat corruption: keep residual.
+			if = {
+				limit = { NOT = { has_variable = corruption_points } }
+				set_variable = { name = corruption_points value = 1 }
+				set_variable = { name = corruption_stage value = 1 }
+			}
 			trigger_event = corrpitch.0015
 		}
 		scheme_owner = {
