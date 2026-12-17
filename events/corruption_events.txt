@@ -1548,3 +1548,57 @@ corrpitch.0035 = {
 	}
 }
 
+# ============================================================
+# VICTIM-SIDE — Stage 1 (0036) — for AI initiator, Player victim
+# ============================================================
+# Fires when the player is the victim and an AI is initiating
+# The player chooses resist or yield; mechanical results go through shared effect
+
+corrpitch.0036 = {
+	type = character_event
+	title = corrpitch.0036.t
+	desc = corrpitch.0036.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 1
+		NOT = { has_character_flag = victim_side_1_done }
+		# Player is the victim (root is the recipient)
+		root = scope:corruption_recipient
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:ai_initiator
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+		scope:owner = { save_scope_as = ai_initiator }
+		add_character_flag = victim_side_1_done
+	}
+	option = {
+		name = corrpitch.0036.a
+		ai_chance = { base = 0.5 }
+		# Resist: fewer points
+		change_variable = { name = corruption_points add = 1 }
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+	}
+	option = {
+		name = corrpitch.0036.b
+		ai_chance = { base = 0.5 }
+		# Yield: more points
+		change_variable = { name = corruption_points add = 2 }
+		add_character_modifier = {
+			modifier = corruption_unresisting
+		}
+	}
+}
+

@@ -277,3 +277,9 @@ corrpitch.0035.t: "Hypnosis Stage 4d — Her Own Will"
 corrpitch.0035.desc: "The target moves on her own — the mind is fully yours."
 corrpitch.0035.a: "Accept the new will"
 
+# Victim-side Stage 1 (0036) — AI initiator, Player victim
+corrpitch.0036.t: "A Voice in the Dark"
+corrpitch.0036.desc: "You hear a voice you cannot identify, speaking words that feel like your own thoughts."
+corrpitch.0036.a: "Fight the voice"
+corrpitch.0036.b: "Give in to the voice"
+

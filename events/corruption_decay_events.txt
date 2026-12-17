@@ -186,7 +186,16 @@ corrpitch.0024 = {
 		# Advance the chain based on current stage
 		if = {
 			limit = { var:corruption_stage = 1 }
-			# Stage 1: fire 0019 (1b), 0028 (1c), 0029 (1d), or 0016 (stage 2)
+			# Perspective: if AI initiator and Player victim, fire victim-side 0036
+			if = {
+				limit = {
+					NOT = { has_character_flag = victim_side_1_done }
+					scope:corruption_initiator = { is_ai = yes }
+					root = scope:corruption_recipient
+				}
+				trigger_event = { id = corrpitch.0036 days = 1 }
+			}
+			# Initiator-side: fire 0019 (1b), 0028 (1c), 0029 (1d), or 0016 (stage 2)
 			if = {
 				limit = { NOT = { has_character_flag = hypnosis_stage1b_done } }
 				trigger_event = { id = corrpitch.0019 days = 1 }
