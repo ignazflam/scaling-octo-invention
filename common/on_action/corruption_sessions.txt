@@ -1,0 +1,11 @@
+﻿# Corruption sessions — monthly driver for hypnosis sessions
+# Fires a session event for characters with active corruption
+# and no active scheme. The session adds points and advances the stage.
+
+monthly_global_pulse = {
+	on_actions = { corruption_sessions_monthly }
+}
+
+corruption_sessions_monthly = {
+	events = { corrpitch.0024 }
+}

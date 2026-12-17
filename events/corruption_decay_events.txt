@@ -136,3 +136,60 @@ corrpitch.0023 = {
 	}
 }
 
+# Session driver: fires monthly for characters with active corruption
+# Adds points, advances stage, fires the next chain event
+corrpitch.0024 = {
+	type = character_event
+	title = corrpitch.0024.t
+	desc = corrpitch.0024.desc
+	hidden = yes
+	trigger = {
+		has_variable = corruption_points
+		var:corruption_points > 0
+		NOT = { has_character_flag = session_this_month }
+		NOT = { any_scheme = { scheme_type = hypnosis_pitch_scheme } }
+	}
+	immediate = {
+		add_character_flag = session_this_month
+		# Advance the chain based on current stage
+		if = {
+			limit = { var:corruption_stage = 1 }
+			# Stage 1: fire 0019 (stage 1b) or 0016 (stage 2)
+			if = {
+				limit = { NOT = { has_character_flag = hypnosis_stage1b_done } }
+				trigger_event = { id = corrpitch.0019 days = 1 }
+			}
+			else = {
+				trigger_event = { id = corrpitch.0016 days = 1 }
+			}
+		}
+		else_if = {
+			limit = { var:corruption_stage = 2 }
+			if = {
+				limit = { NOT = { has_character_flag = hypnosis_stage2b_done } }
+				trigger_event = { id = corrpitch.0020 days = 1 }
+			}
+			else = {
+				trigger_event = { id = corrpitch.0017 days = 1 }
+			}
+		}
+		else_if = {
+			limit = { var:corruption_stage = 3 }
+			if = {
+				limit = { NOT = { has_character_flag = hypnosis_stage3b_done } }
+				trigger_event = { id = corrpitch.0021 days = 1 }
+			}
+			else = {
+				trigger_event = { id = corrpitch.0018 days = 1 }
+			}
+		}
+		else_if = {
+			limit = { var:corruption_stage = 4 }
+			if = {
+				limit = { NOT = { has_character_flag = hypnosis_stage4b_done } }
+				trigger_event = { id = corrpitch.0022 days = 1 }
+			}
+		}
+	}
+}
+

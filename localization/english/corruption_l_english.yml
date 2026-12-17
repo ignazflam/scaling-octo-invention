@@ -208,3 +208,7 @@ corrpitch.0022.b: "Maintain the control"
 corrpitch.0023.t: "Hypnosis Decay"
 corrpitch.0023.desc: "Time without sessions slowly erodes the hypnotic influence."
 
+# Hypnosis session driver (0024)
+corrpitch.0024.t: "Hypnosis Session"
+corrpitch.0024.desc: "A session of hypnosis advances the target's stage."
+
