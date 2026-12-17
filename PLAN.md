@@ -230,10 +230,13 @@ reveal event fires.
 - [x] H1: Random path selection in 0010 (50/50 between corruption and hypnosis schemes)
 - [x] H2: Stage 1 events 0028 (Lost Minutes) and 0029 (Anchor Word) — wired into 0024 stage 1 chain
 - [x] H2: Stage 2 events 0030 (A Touch That Lingers) and 0031 (The Wrong Name) — wired into 0024 stage 2 chain
+- [x] H2: Stage 3 events 0032 (Dream Becomes Room) and 0033 (Mirror Knows) — wired into 0024 stage 3 chain
+- [x] H2: Stage 4 events 0034 (Last Door) and 0035 (Her Own Will) — wired into 0024 stage 4 chain
 
 ### Still to do (per plan)
-- [ ] H2: Stage 3 events 1301-1305 (wired into 0024 stage 3 chain)
-- [ ] H2: Stage 4 events 1401+ (wired into 0024 stage 4 chain)
+- [ ] H3: Repeat corruption: takeover, residual state, bonuses
+- [ ] H4: Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
+- [ ] H5: Exposure: suspicion threshold, scandal
 - [ ] H3: Repeat corruption: takeover, residual state, bonuses
 - [ ] H4: Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
 - [ ] H5: Exposure: suspicion threshold, scandal
