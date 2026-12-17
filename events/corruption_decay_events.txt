@@ -151,6 +151,16 @@ corrpitch.0024 = {
 	}
 	immediate = {
 		add_character_flag = session_this_month
+		# Repeat corruption bonuses for new initiator (residual points >= 6)
+		if = {
+			limit = { var:corruption_points >= 6 }
+			change_variable = { name = corruption_points add = 1 }
+		}
+		# Progress speed bonus scaled by stage (+1 per stage beyond 1)
+		if = {
+			limit = { var:corruption_stage > 1 }
+			change_variable = { name = corruption_points add = 1 }
+		}
 		# Fire threshold events on stage transition
 		if = {
 			limit = {

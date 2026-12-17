@@ -27,7 +27,8 @@ hypnosis_pitch_scheme = {
 			is_adult = yes
 			is_female = yes
 			is_courtier = yes
-			NOT = { has_variable = hypnosis_stage }
+			# Allow residual victims (repeat corruption) but block if actively targeted by same scheme
+			NOT = { any_scheme = { scheme_type = hypnosis_pitch_scheme } }
 			is_ruler = no
 			is_imprisoned = no
 			this != scope:owner
