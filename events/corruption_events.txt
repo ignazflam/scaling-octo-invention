@@ -822,6 +822,7 @@ corrpitch.0015 = {
 		name = corrpitch.0015.a
 		ai_chance = { base = 0.4 }
 		set_variable = { name = hypnosis_stage value = 1 }
+		change_variable = { name = corruption_points add = 2 }
 		add_stress = -5
 		add_character_modifier = {
 			modifier = chaste_refusal
@@ -833,6 +834,7 @@ corrpitch.0015 = {
 		name = corrpitch.0015.b
 		ai_chance = { base = 0.3 }
 		set_variable = { name = hypnosis_stage value = 1 }
+		change_variable = { name = corruption_points add = 2 }
 		add_stress = -5
 		add_character_modifier = {
 			modifier = chaste_defiance
@@ -844,6 +846,7 @@ corrpitch.0015 = {
 		name = corrpitch.0015.c
 		ai_chance = { base = 0.3 }
 		set_variable = { name = hypnosis_stage value = 1 }
+		change_variable = { name = corruption_points add = 2 }
 		add_stress = -3
 	
 			trigger_event = corrpitch.0016
@@ -878,6 +881,7 @@ corrpitch.0016 = {
 		name = corrpitch.0016.a
 		ai_chance = { base = 0.4 }
 		set_variable = { name = hypnosis_stage value = 2 }
+		change_variable = { name = corruption_points add = 2 }
 		add_character_modifier = {
 			modifier = corruption_scheme_escalation
 		}
@@ -889,6 +893,7 @@ corrpitch.0016 = {
 		name = corrpitch.0016.b
 		ai_chance = { base = 0.3 }
 		set_variable = { name = hypnosis_stage value = 2 }
+		change_variable = { name = corruption_points add = 2 }
 		add_character_modifier = {
 			modifier = chaste_defiance
 		}
@@ -900,6 +905,7 @@ corrpitch.0016 = {
 		name = corrpitch.0016.c
 		ai_chance = { base = 0.3 }
 		set_variable = { name = hypnosis_stage value = 2 }
+		change_variable = { name = corruption_points add = 2 }
 		add_character_modifier = {
 			modifier = corruption_scheme_suspicious
 		}
@@ -938,6 +944,7 @@ corrpitch.0017 = {
 		}
 		add_character_flag = hypnosis_stage3_done
 		set_variable = { name = hypnosis_stage value = 3 }
+		change_variable = { name = corruption_points add = 2 }
 		set_variable = { name = corruption_stage value = 3 }
 		add_character_modifier = {
 			modifier = corruption_unresisting
@@ -1180,6 +1187,7 @@ corrpitch.0021 = {
 		}
 		add_character_flag = hypnosis_stage3b_done
 		set_variable = { name = hypnosis_stage value = 4 }
+		change_variable = { name = corruption_points add = 2 }
 		set_variable = { name = corruption_stage value = 4 }
 		add_character_modifier = {
 			modifier = corruption_unresisting
