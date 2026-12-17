@@ -1753,7 +1753,7 @@ corrpitch.0040 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = scope:corruption_initiator
+		character = scope:corruption_recipient
 		animation = conversation
 	}
 	override_background = {
@@ -1761,6 +1761,7 @@ corrpitch.0040 = {
 	}
 	immediate = {
 		add_character_flag = scandal_fired
+		set_variable = { name = corruption_initiator value = root }
 		# Reduce victim's stage by 1 (free partially)
 		if = {
 			limit = { var:corruption_stage = 4 }

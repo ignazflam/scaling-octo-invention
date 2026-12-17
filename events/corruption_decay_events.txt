@@ -152,8 +152,16 @@ corrpitch.0024 = {
 	immediate = {
 		add_character_flag = session_this_month
 		if = {
+			limit = { NOT = { has_variable = corruption_initiator } }
+			set_variable = { name = corruption_initiator value = root }
+		}
+		if = {
 			limit = { NOT = { has_variable = corruption_suspicion } }
 			set_variable = { name = corruption_suspicion value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_character_flag = hyp_initiator_is_ai } }
+			add_character_flag = hyp_initiator_is_human
 		}
 		# Exposure: when suspicion exceeds threshold, fire scandal event 0040
 		if = {
@@ -199,7 +207,7 @@ corrpitch.0024 = {
 			if = {
 				limit = {
 					NOT = { has_character_flag = victim_side_1_done }
-					scope:corruption_initiator = { is_ai = yes }
+					has_character_flag = hyp_initiator_is_ai
 					root = scope:corruption_recipient
 				}
 				trigger_event = { id = corrpitch.0036 days = 1 }
@@ -231,7 +239,7 @@ corrpitch.0024 = {
 			if = {
 				limit = {
 					NOT = { has_character_flag = victim_side_2_done }
-					scope:corruption_initiator = { is_ai = yes }
+					has_character_flag = hyp_initiator_is_ai
 					root = scope:corruption_recipient
 				}
 				trigger_event = { id = corrpitch.0037 days = 1 }
@@ -263,7 +271,7 @@ corrpitch.0024 = {
 			if = {
 				limit = {
 					NOT = { has_character_flag = victim_side_3_done }
-					scope:corruption_initiator = { is_ai = yes }
+					has_character_flag = hyp_initiator_is_ai
 					root = scope:corruption_recipient
 				}
 				trigger_event = { id = corrpitch.0038 days = 1 }
@@ -283,7 +291,7 @@ corrpitch.0024 = {
 			if = {
 				limit = {
 					NOT = { has_character_flag = victim_side_4_done }
-					scope:corruption_initiator = { is_ai = yes }
+					has_character_flag = hyp_initiator_is_ai
 					root = scope:corruption_recipient
 				}
 				trigger_event = { id = corrpitch.0039 days = 1 }

@@ -54,6 +54,7 @@ hypnosis_pitch_scheme = {
 		scheme_target_character = {
 			# Set the new initiator (overwrites previous for takeover)
 			set_variable = { name = corruption_initiator value = scope:owner }
+			if = { limit = { scope:owner = { is_ai = yes } } add_character_flag = hyp_initiator_is_ai }
 			# First corruption: reset to stage 1. Repeat corruption: keep residual.
 			if = {
 				limit = { NOT = { has_variable = corruption_points } }
