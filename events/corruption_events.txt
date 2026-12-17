@@ -900,6 +900,8 @@ corrpitch.0018 = {
 	}
 	immediate = {
 		add_character_flag = hypnosis_courtesan_done
+		change_variable = { name = corruption_points add = 2 }
+		set_variable = { name = corruption_stage value = 4 }
 	}
 	option = {
 		name = corrpitch.0018.a
@@ -944,6 +946,7 @@ corrpitch.0019 = {
 	immediate = {
 		scope:recipient = { save_scope_as = corruption_recipient }
 		add_character_flag = hypnosis_stage1b_done
+		change_variable = { name = corruption_points add = 2 }
 	}
 	option = {
 		name = corrpitch.0019.a
@@ -999,6 +1002,7 @@ corrpitch.0020 = {
 	immediate = {
 		scope:recipient = { save_scope_as = corruption_recipient }
 		add_character_flag = hypnosis_stage2b_done
+		change_variable = { name = corruption_points add = 2 }
 	}
 	option = {
 		name = corrpitch.0020.a
@@ -1143,6 +1147,7 @@ corrpitch.0022 = {
 	}
 	immediate = {
 		add_character_flag = hypnosis_stage4b_done
+		change_variable = { name = corruption_points add = 2 }
 	}
 	option = {
 		name = corrpitch.0022.a
