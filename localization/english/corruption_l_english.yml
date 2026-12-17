@@ -117,3 +117,73 @@ corrpitch.0003.b.success: "[corruption_recipient.GetFirstName]'s intrigue pierce
 corrpitch.0003.b.failure: "Resistance crumbles before the steady voice."
 corrpitch.0003.c.success: "[corruption_recipient.GetFirstName]'s learning spots the danger in half-measures."
 corrpitch.0003.c.failure: "Half-belief is the most dangerous state of all."
+
+# Hypnosis Path
+corrpitch.hyp0001.t: "Hypnosis Stage 1 — Relaxation"
+corrpitch.hyp0001.desc: "The courtier offers relaxation and rest, reducing the target's stress."
+corrpitch.hyp0002.t: "Hypnosis Stage 2 — Suggestion"
+corrpitch.hyp0002.desc: "The courtier deepens the hypnosis with mild sexual suggestion."
+corrpitch.hyp0003.t: "Hypnosis Stage 3 — Intimacy"
+corrpitch.hyp0003.desc: "The hypnosis culminates in intimacy, changing the target's personality."
+corrpitch.hyp0004.t: "Hypnosis Stage 4 — Courtesan"
+corrpitch.hyp0004.desc: "The target embraces the courtesan lifestyle, permanently wearing revealing clothes."
+
+# Hypnosis Scheme
+hypnosis_pitch_scheme_desc: "The courtier intends to hypnotize a target."
+hypnosis_pitch_scheme_success_desc: "The hypnosis scheme succeeds — the courtier gains leverage over the target."
+
+# Hypnosis Path — Option Names
+corrpitch.hyp0001.a: "Accept the relaxation"
+corrpitch.hyp0001.b: "Suspend your disbelief"
+corrpitch.hyp0001.c: "Just watch"
+
+corrpitch.hyp0002.a: "Go along with it"
+corrpitch.hyp0002.b: "Hold your ground"
+corrpitch.hyp0002.c: "Stay suspicious"
+
+corrpitch.hyp0003.a: "Engage in intimacy"
+corrpitch.hyp0003.b: "Give in to the suggestion"
+corrpitch.hyp0003.c: "Follow the darker path"
+
+corrpitch.hyp0004.a: "Embrace the lifestyle"
+corrpitch.hyp0004.b: "Maintain the lifestyle"
+
+# Hypnosis Traits
+corrpitch.lustful: "Lustful"
+corrpitch.lustful_desc: "The target is consumed by lust, seeking intimacy wherever they can."
+corrpitch.trusting: "Trusting"
+corrpitch.trusting_desc: "The target trusts others easily, placing great faith in those close to them."
+corrpitch.gregarious: "Gregarious"
+corrpitch.gregarious_desc: "The target thrives in social settings, naturally drawing others to them."
+corrpitch.deviant_courtesan: "Deviant Courtesan"
+corrpitch.deviant_courtesan_desc: "The target has embraced a life of decadence and discretion, wearing revealing clothing as a matter of course."
+
+hypnosis_pitch_scheme_desc_general: "An AI plots to secretly hypnotize a courtier into their service, using whispers and suggestions to bend them to their will."
+
+# Hypnosis Path — Stage 1 (0015)
+corrpitch.0015.t: "Hypnosis Stage 1 — Relaxation"
+corrpitch.0015.desc: "The courtier offers relaxation and rest, reducing the target's stress."
+corrpitch.0015.a: "Accept the relaxation"
+corrpitch.0015.b: "Suspend your disbelief"
+corrpitch.0015.c: "Just watch"
+
+# Hypnosis Path — Stage 2 (0016)
+corrpitch.0016.t: "Hypnosis Stage 2 — Suggestion"
+corrpitch.0016.desc: "The courtier deepens the hypnosis with mild sexual suggestion."
+corrpitch.0016.a: "Go along with it"
+corrpitch.0016.b: "Hold your ground"
+corrpitch.0016.c: "Stay suspicious"
+
+# Hypnosis Path — Stage 3 (0017)
+corrpitch.0017.t: "Hypnosis Stage 3 — Intimacy"
+corrpitch.0017.desc: "The hypnosis culminates in intimacy, changing the target's personality."
+corrpitch.0017.a: "Engage in intimacy"
+corrpitch.0017.b: "Give in to the suggestion"
+corrpitch.0017.c: "Follow the darker path"
+
+# Hypnosis Path — Stage 4 (0018)
+corrpitch.0018.t: "Hypnosis Stage 4 — Courtesan"
+corrpitch.0018.desc: "The target embraces the courtesan lifestyle, permanently wearing revealing clothes."
+corrpitch.0018.a: "Embrace the lifestyle"
+corrpitch.0018.b: "Maintain the lifestyle"
+

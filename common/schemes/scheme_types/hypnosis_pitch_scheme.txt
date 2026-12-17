@@ -1,0 +1,59 @@
+﻿# Hypnosis pitch scheme — an AI ruler or courtier selects a courtier target.
+# When the scheme completes, corrpitch.0015 fires on the target.
+hypnosis_pitch_scheme = {
+	skill = intrigue
+	desc = hypnosis_pitch_scheme_desc
+	success_desc = hypnosis_pitch_scheme_success_desc
+	icon = icon_scheme_intrigue
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	target_type = character
+	is_secret = yes
+	is_basic = yes
+	cooldown = { months = 12 }
+
+	base_progress_goal = 180
+	base_maximum_success = 95
+	minimum_success = 5
+
+	speed_per_skill_point = -5
+	speed_per_target_skill_point = 0
+	spymaster_speed_per_skill_point = 0
+
+	allow = {
+		is_adult = yes
+		is_ai = yes
+		is_imprisoned = no
+		scope:target = {
+			is_adult = yes
+			is_female = yes
+			is_courtier = yes
+			NOT = { has_variable = hypnosis_stage }
+			is_ruler = no
+			is_imprisoned = no
+			this != scope:owner
+		}
+	}
+
+	valid = {
+		is_alive = yes
+		is_imprisoned = no
+		scope:target = {
+			is_alive = yes
+			is_courtier = yes
+			in_diplomatic_range = scope:owner
+		}
+	}
+
+	base_success_chance = {
+		base = 70
+	}
+
+	on_phase_completed = {
+		scheme_owner = { save_scope_as = actor }
+		scheme_target_character = { trigger_event = corrpitch.0015 }
+		scheme_owner = {
+			add_stress = -10
+			add_prestige = 25
+		}
+	}
+}

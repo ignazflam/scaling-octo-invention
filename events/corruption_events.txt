@@ -772,12 +772,254 @@ corrpitch.0010 = {
 				}
 			}
 			random = {
-				chance = 5
+				chance = 50
+				start_scheme = {
+					type = hypnosis_pitch_scheme
+					target_character = scope:corruption_target
+				}
+			}
+			random = {
+				chance = 50
 				start_scheme = {
 					type = corruption_pitch_scheme
 					target_character = scope:corruption_target
 				}
 			}
 		}
+	}
+}
+
+# ============================================================
+# HYPNOSIS PATH — separate pathway from main corruption scheme
+# Randomly chosen at scheme start (50% chance viacorrpitch.0010)
+# ============================================================
+
+# Stage 1 — Relaxation
+
+corrpitch.0015 = {
+	type = character_event
+	title = corrpitch.0015.t
+	desc = corrpitch.0015.desc
+	theme = intrigue
+	trigger = {
+		NOT = { has_variable = hypnosis_stage }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+	}
+	option = {
+		name = corrpitch.0015.a
+		ai_chance = { base = 0.4 }
+		set_variable = { name = hypnosis_stage value = 1 }
+		add_stress = -5
+		add_character_modifier = {
+			modifier = chaste_refusal
+		}
+	
+			trigger_event = corrpitch.0016}
+	option = {
+		name = corrpitch.0015.b
+		ai_chance = { base = 0.3 }
+		set_variable = { name = hypnosis_stage value = 1 }
+		add_stress = -5
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+	
+			trigger_event = corrpitch.0016}
+	option = {
+		name = corrpitch.0015.c
+		ai_chance = { base = 0.3 }
+		set_variable = { name = hypnosis_stage value = 1 }
+		add_stress = -3
+	
+			trigger_event = corrpitch.0016}
+}
+
+corrpitch.0016 = {
+	type = character_event
+	title = corrpitch.0016.t
+	desc = corrpitch.0016.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 1
+		NOT = { has_character_flag = hypnosis_stage3_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:second_courtier
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		scope:recipient = { save_scope_as = corruption_recipient }
+	}
+	option = {
+		name = corrpitch.0016.a
+		ai_chance = { base = 0.4 }
+		set_variable = { name = hypnosis_stage value = 2 }
+		add_character_modifier = {
+			modifier = corruption_scheme_escalation
+		}
+		add_stress = 2
+	
+			trigger_event = corrpitch.0017}
+	option = {
+		name = corrpitch.0016.b
+		ai_chance = { base = 0.3 }
+		set_variable = { name = hypnosis_stage value = 2 }
+		add_character_modifier = {
+			modifier = chaste_defiance
+		}
+		add_stress = 2
+	
+			trigger_event = corrpitch.0017}
+	option = {
+		name = corrpitch.0016.c
+		ai_chance = { base = 0.3 }
+		set_variable = { name = hypnosis_stage value = 2 }
+		add_character_modifier = {
+			modifier = corruption_scheme_suspicious
+		}
+		add_stress = 2
+	
+			trigger_event = corrpitch.0017}
+}
+
+# Stage 3 — Intimacy
+corrpitch.0017 = {
+	type = character_event
+	title = corrpitch.0017.t
+	desc = corrpitch.0017.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 2
+		NOT = { has_character_flag = hypnosis_stage3_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:sex_partner
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		random_courtier = {
+			limit = { is_alive = yes is_adult = yes NOT = { this = root } }
+			save_scope_as = sex_partner
+		}
+		add_character_flag = hypnosis_stage3_done
+		set_variable = { name = hypnosis_stage value = 3 }
+		set_variable = { name = corruption_stage value = 3 }
+		add_character_modifier = {
+			modifier = corruption_unresisting
+		}
+	}
+	option = {
+		name = corrpitch.0017.a
+		ai_chance = { base = 0.33 }
+		trigger = {
+			exists = scope:sex_partner
+		}
+		carn_sex_scene_character_is_giving_player_effect = yes
+		carn_sex_scene_is_consensual_effect = yes
+		carn_sex_scene_is_vaginal_effect = yes
+		carn_sex_scene_effect_v2 = { PARTNER = scope:sex_partner }
+		add_character_flag = lustful
+		add_character_flag = wearing_revealing_clothes_2
+		add_trait = deviants_mask
+		trigger_event = { id = corrpitch.0008 days = 14 }
+	
+			trigger_event = corrpitch.0018}
+	option = {
+		name = corrpitch.0017.b
+		ai_chance = { base = 0.33 }
+		trigger = {
+			exists = scope:sex_partner
+		}
+		carn_sex_scene_character_is_giving_player_effect = yes
+		carn_sex_scene_is_dubcon_effect = yes
+		carn_sex_scene_is_vaginal_effect = yes
+		carn_sex_scene_effect_v2 = { PARTNER = scope:sex_partner }
+		add_character_flag = trusting
+		add_character_flag = wearing_revealing_clothes_2
+		add_trait = deviants_mask
+		trigger_event = { id = corrpitch.0008 days = 14 }
+	
+			trigger_event = corrpitch.0018}
+	option = {
+		name = corrpitch.0017.c
+		ai_chance = { base = 0.34 }
+		trigger = {
+			exists = scope:sex_partner
+		}
+		carn_sex_scene_character_is_giving_player_effect = yes
+		carn_sex_scene_is_anal_effect = yes
+		carn_sex_scene_effect_v2 = { PARTNER = scope:sex_partner }
+		add_character_flag = gregarious
+		add_character_flag = wearing_revealing_clothes_2
+		add_trait = deviants_mask
+		trigger_event = { id = corrpitch.0008 days = 14 }
+	
+			trigger_event = corrpitch.0018}
+}
+
+# Stage 4 — Courtesan
+corrpitch.0018 = {
+	type = character_event
+	title = corrpitch.0018.t
+	desc = corrpitch.0018.desc
+	theme = intrigue
+	trigger = {
+		has_variable = hypnosis_stage
+		var:hypnosis_stage = 3
+		NOT = { has_character_flag = hypnosis_courtesan_done }
+	}
+	left_portrait = {
+		character = scope:corruption_recipient
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:root
+		animation = conversation
+	}
+	override_background = {
+		reference = corridor_night
+	}
+	immediate = {
+		add_character_flag = hypnosis_courtesan_done
+	}
+	option = {
+		name = corrpitch.0018.a
+		ai_chance = { base = 0.6 }
+		add_character_flag = deviant_courtesan
+		add_stress = 5
+		add_prestige = 10
+	}
+	option = {
+		name = corrpitch.0018.b
+		ai_chance = { base = 0.4 }
 	}
 }
