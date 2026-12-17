@@ -251,6 +251,21 @@ corrpitch.0024 = {
 			}
 			trigger_event = { id = corrpitch.0033 days = 1 }
 		}
+		# Stage 4 additional events (0034, 0035)
+		if = {
+			limit = {
+				var:corruption_stage = 4
+				NOT = { has_character_flag = hypnosis_stage4c_done }
+			}
+			trigger_event = { id = corrpitch.0034 days = 1 }
+		}
+		if = {
+			limit = {
+				var:corruption_stage = 4
+				NOT = { has_character_flag = hypnosis_stage4d_done }
+			}
+			trigger_event = { id = corrpitch.0035 days = 1 }
+		}
 	}
 }
 

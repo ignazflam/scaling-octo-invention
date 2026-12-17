@@ -265,3 +265,15 @@ corrpitch.0033.a: "Play along"
 corrpitch.0033.b: "Calm her"
 corrpitch.0033.c: "Leave the room"
 
+# Hypnosis Stage 4, Event 1 (0034) — The Last Door
+corrpitch.0034.t: "Hypnosis Stage 4c — The Last Door"
+corrpitch.0034.desc: "The final door of the trance — the target is fully under."
+corrpitch.0034.a: "Open the door"
+corrpitch.0034.b: "Hold it shut"
+corrpitch.0034.c: "Step back"
+
+# Hypnosis Stage 4, Event 2 (0035) — Her Own Will
+corrpitch.0035.t: "Hypnosis Stage 4d — Her Own Will"
+corrpitch.0035.desc: "The target moves on her own — the mind is fully yours."
+corrpitch.0035.a: "Accept the new will"
+
