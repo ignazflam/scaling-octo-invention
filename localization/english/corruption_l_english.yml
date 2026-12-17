@@ -225,3 +225,15 @@ corrpitch.0025.a: "Continue deeper"
 corrpitch.0026.a: "Continue deeper"
 corrpitch.0027.a: "Continue deeper"
 
+# Hypnosis Stage 1, Event 3 (0028) — Lost Minutes
+corrpitch.0028.t: "Hypnosis Stage 1c — Lost Minutes"
+corrpitch.0028.desc: "The target notices missing time and questions what happened."
+corrpitch.0028.a: "Dismiss the concern"
+corrpitch.0028.b: "Ask what happened"
+corrpitch.0028.c: "Avoid the topic"
+
+# Hypnosis Stage 1, Event 4 (0029) — The Anchor Word
+corrpitch.0029.t: "Hypnosis Stage 1d — The Anchor Word"
+corrpitch.0029.desc: "A trigger word is planted, to be used in future sessions."
+corrpitch.0029.a: "Accept the trigger word"
+
