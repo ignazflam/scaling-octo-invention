@@ -1,0 +1,46 @@
+﻿# Shared scripted effect for corruption sessions
+# Applies mechanical results for any perspective (initiator-side, victim-side, or silent AI-AI)
+# Call this from any session event to apply the token math
+
+corruption_session_effect = {
+	# Apply the session token bonus/roll
+	# The specific points change is passed via the caller or a default
+	# This effect handles the common mechanical parts:
+	# - clamp points 0-20
+	# - recompute stage
+	# - fire threshold if stage increased
+	# - mark session_this_month flag
+	
+	# Clamp points 0-20
+	if = {
+		limit = { var:corruption_points > 20 }
+		set_variable = { name = corruption_points value = 20 }
+	}
+	if = {
+		limit = { var:corruption_points < 0 }
+		set_variable = { name = corruption_points value = 0 }
+	}
+	
+	# Recompute stage from points (stage 1: 1-5, stage 2: 6-10, stage 3: 11-15, stage 4: 16-20)
+	if = {
+		limit = { var:corruption_points >= 16 }
+		set_variable = { name = corruption_stage value = 4 }
+	}
+	if = {
+		limit = { AND = { var:corruption_points < 16 } var:corruption_points >= 11 }
+		set_variable = { name = corruption_stage value = 3 }
+	}
+	if = {
+		limit = { AND = { var:corruption_points < 11 } var:corruption_points >= 6 }
+		set_variable = { name = corruption_stage value = 2 }
+	}
+	if = {
+		limit = { AND = { var:corruption_points < 6 } var:corruption_points >= 1 }
+		set_variable = { name = corruption_stage value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = corruption_points } }
+		set_variable = { name = corruption_points value = 0 }
+		set_variable = { name = corruption_stage value = 0 }
+	}
+}

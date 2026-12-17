@@ -234,10 +234,10 @@ reveal event fires.
 - [x] H2: Stage 4 events 0034 (Last Door) and 0035 (Her Own Will) — wired into 0024 stage 4 chain
 
 ### Still to do (per plan)
-- [ ] H3: Repeat corruption: takeover, residual state, bonuses
+- [x] H3: Repeat corruption — scheme allow permits residual victims; session bonuses (residual >=6, stage >1); takeover preserves residual and overwrites initiator
 - [ ] H4: Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
 - [ ] H5: Exposure: suspicion threshold, scandal
-- [ ] H3: Repeat corruption: takeover, residual state, bonuses
+- [x] H3: Repeat corruption — scheme allow permits residual victims; session bonuses (residual >=6, stage >1); takeover preserves residual and overwrites initiator
 - [ ] H4: Perspective matrix: initiator/victim sides, hidden effects, AI-vs-AI silent path
 - [ ] H5: Exposure: suspicion threshold, scandal
 
